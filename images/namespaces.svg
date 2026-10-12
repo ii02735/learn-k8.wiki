@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 820" width="1200" height="820" role="img" aria-labelledby="ns-title ns-desc">
+  <title id="ns-title">Namespaces Kubernetes</title>
+  <desc id="ns-desc">Un cluster Kubernetes contenant deux namespaces, dev et prod, chacun avec un Deployment web, un Service et un ConfigMap portant les mêmes noms.</desc>
+  <style>
+    text { font-family: Helvetica, Arial, sans-serif; }
+    .title { font-size: 32px; font-weight: bold; fill: #326CE5; }
+    .cluster-label { font-size: 22px; font-weight: bold; fill: #326CE5; }
+    .ns-label { font-size: 20px; font-weight: bold; fill: #1A4FA0; }
+    .box-label { font-size: 17px; font-weight: bold; fill: #1A4FA0; }
+    .box-sub { font-size: 15px; fill: #555555; }
+    .pod-label { font-size: 15px; font-weight: bold; fill: #1A4FA0; }
+    .dns-label { font-size: 15px; font-weight: bold; fill: #326CE5; }
+    .dns { font-size: 15px; font-style: italic; fill: #444444; font-family: monospace; }
+    .caption { font-size: 16px; font-style: italic; fill: #555555; }
+    .legend { font-size: 15px; fill: #333333; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#326CE5"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="820" fill="#FFFFFF"/>
+  <text x="600" y="50" text-anchor="middle" class="title">Namespaces Kubernetes</text>
+
+  <!-- Cluster -->
+  <rect x="30" y="84" width="1140" height="712" rx="20" fill="#F7FAFF" stroke="#326CE5" stroke-width="2.5"/>
+  <text x="56" y="118" class="cluster-label">Cluster Kubernetes</text>
+
+  <!-- Legend -->
+  <rect x="700" y="102" width="16" height="16" rx="3" fill="#E8F0FE" stroke="#326CE5" stroke-width="1.5"/>
+  <text x="724" y="116" class="legend">Deployment</text>
+  <rect x="850" y="102" width="16" height="16" rx="3" fill="#FFF4E5" stroke="#E8A33D" stroke-width="1.5"/>
+  <text x="874" y="116" class="legend">Service</text>
+  <rect x="975" y="102" width="16" height="16" rx="3" fill="#E9F7EF" stroke="#2E9E5B" stroke-width="1.5"/>
+  <text x="999" y="116" class="legend">ConfigMap</text>
+
+  <!-- Namespace dev -->
+  <rect x="70" y="156" width="510" height="560" rx="14" fill="#FFFFFF" stroke="#326CE5" stroke-width="2" stroke-dasharray="10 6"/>
+  <text x="96" y="194" class="ns-label">Namespace : dev</text>
+
+  <rect x="104" y="214" width="442" height="200" rx="12" fill="#E8F0FE" stroke="#326CE5" stroke-width="1.8"/>
+  <text x="124" y="248" class="box-label">Deployment : web</text>
+
+  <rect x="134" y="300" width="110" height="80" rx="10" fill="#FFFFFF" stroke="#326CE5" stroke-width="1.5"/>
+  <text x="189" y="338" text-anchor="middle" class="pod-label">web-1</text>
+  <text x="189" y="362" text-anchor="middle" class="box-sub">pod</text>
+
+  <rect x="270" y="300" width="110" height="80" rx="10" fill="#FFFFFF" stroke="#326CE5" stroke-width="1.5"/>
+  <text x="325" y="338" text-anchor="middle" class="pod-label">web-2</text>
+  <text x="325" y="362" text-anchor="middle" class="box-sub">pod</text>
+
+  <rect x="406" y="300" width="110" height="80" rx="10" fill="#FFFFFF" stroke="#326CE5" stroke-width="1.5"/>
+  <text x="461" y="338" text-anchor="middle" class="pod-label">web-3</text>
+  <text x="461" y="362" text-anchor="middle" class="box-sub">pod</text>
+
+  <rect x="134" y="460" width="180" height="90" rx="10" fill="#FFF4E5" stroke="#E8A33D" stroke-width="1.8"/>
+  <text x="224" y="500" text-anchor="middle" class="box-label">Service</text>
+  <text x="224" y="524" text-anchor="middle" class="box-sub">web-svc</text>
+
+  <rect x="336" y="460" width="180" height="90" rx="10" fill="#E9F7EF" stroke="#2E9E5B" stroke-width="1.8"/>
+  <text x="426" y="500" text-anchor="middle" class="box-label">ConfigMap</text>
+  <text x="426" y="524" text-anchor="middle" class="box-sub">web-config</text>
+
+  <path d="M224,458 L224,420" fill="none" stroke="#326CE5" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M426,458 L426,420" fill="none" stroke="#326CE5" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <text x="325" y="606" text-anchor="middle" class="dns-label">DNS interne</text>
+  <text x="325" y="630" text-anchor="middle" class="dns">web-svc.dev.svc.cluster.local</text>
+
+  <!-- Namespace prod -->
+  <rect x="620" y="156" width="510" height="560" rx="14" fill="#FFFFFF" stroke="#326CE5" stroke-width="2" stroke-dasharray="10 6"/>
+  <text x="646" y="194" class="ns-label">Namespace : prod</text>
+
+  <rect x="654" y="214" width="442" height="200" rx="12" fill="#E8F0FE" stroke="#326CE5" stroke-width="1.8"/>
+  <text x="674" y="248" class="box-label">Deployment : web</text>
+
+  <rect x="684" y="300" width="110" height="80" rx="10" fill="#FFFFFF" stroke="#326CE5" stroke-width="1.5"/>
+  <text x="739" y="338" text-anchor="middle" class="pod-label">web-1</text>
+  <text x="739" y="362" text-anchor="middle" class="box-sub">pod</text>
+
+  <rect x="820" y="300" width="110" height="80" rx="10" fill="#FFFFFF" stroke="#326CE5" stroke-width="1.5"/>
+  <text x="875" y="338" text-anchor="middle" class="pod-label">web-2</text>
+  <text x="875" y="362" text-anchor="middle" class="box-sub">pod</text>
+
+  <rect x="956" y="300" width="110" height="80" rx="10" fill="#FFFFFF" stroke="#326CE5" stroke-width="1.5"/>
+  <text x="1011" y="338" text-anchor="middle" class="pod-label">web-3</text>
+  <text x="1011" y="362" text-anchor="middle" class="box-sub">pod</text>
+
+  <rect x="684" y="460" width="180" height="90" rx="10" fill="#FFF4E5" stroke="#E8A33D" stroke-width="1.8"/>
+  <text x="774" y="500" text-anchor="middle" class="box-label">Service</text>
+  <text x="774" y="524" text-anchor="middle" class="box-sub">web-svc</text>
+
+  <rect x="886" y="460" width="180" height="90" rx="10" fill="#E9F7EF" stroke="#2E9E5B" stroke-width="1.8"/>
+  <text x="976" y="500" text-anchor="middle" class="box-label">ConfigMap</text>
+  <text x="976" y="524" text-anchor="middle" class="box-sub">web-config</text>
+
+  <path d="M774,458 L774,420" fill="none" stroke="#326CE5" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M976,458 L976,420" fill="none" stroke="#326CE5" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <text x="875" y="606" text-anchor="middle" class="dns-label">DNS interne</text>
+  <text x="875" y="630" text-anchor="middle" class="dns">web-svc.prod.svc.cluster.local</text>
+
+  <text x="600" y="760" text-anchor="middle" class="caption">Un namespace isole les ressources : un même nom peut être réutilisé dans chaque namespace.</text>
+</svg>
