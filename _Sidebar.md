@@ -11,6 +11,7 @@
 - [Les Deployments](Deployments)
 - [Les Jobs](Jobs)
 - [Les CronJobs](CronJobs)
+- [Les DaemonSets](DaemonSets)
 - [Les Services](Services)
 - [La mise à l'échelle](Mise-a-l-echelle)
 - [Noeud maître vs noeud esclave](Noeud-maitre-vs-noeud-esclave)

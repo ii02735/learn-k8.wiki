@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" width="900" height="560" role="img" aria-labelledby="ds-title ds-desc">
+  <title id="ds-title">DaemonSet : un Pod sur chaque noeud</title>
+  <desc id="ds-desc">Un DaemonSet gère un Pod sur chaque noeud du cluster : nouveau noeud, nouveau Pod ajouté automatiquement.</desc>
+  <style>
+    text { font-family: Helvetica, Arial, sans-serif; }
+    .title { font-size: 27px; font-weight: bold; fill: #326CE5; }
+    .ds-name { font-size: 20px; font-weight: bold; fill: #1A4FA0; }
+    .ds-sub { font-size: 13px; fill: #555555; }
+    .node-name { font-size: 15px; font-weight: bold; fill: #3E4A61; }
+    .pod-name { font-size: 13px; font-weight: bold; fill: #1A4FA0; }
+    .pod-ip { font-size: 11px; fill: #888888; font-family: "DejaVu Sans Mono", Consolas, monospace; }
+    .callout { font-size: 13px; fill: #2A4A7A; }
+  </style>
+  <defs>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#326CE5"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="900" height="560" fill="#FFFFFF"/>
+  <text x="450" y="48" text-anchor="middle" class="title">DaemonSet : un Pod sur chaque noeud</text>
+
+  <!-- DaemonSet -->
+  <rect x="330" y="80" width="240" height="90" rx="16" fill="#E8F0FE" stroke="#326CE5" stroke-width="2"/>
+  <text x="450" y="116" text-anchor="middle" class="ds-name">DaemonSet</text>
+  <text x="450" y="142" text-anchor="middle" class="ds-sub" font-weight="bold" fill="#1A4FA0">node-exporter</text>
+  <text x="450" y="162" text-anchor="middle" class="ds-sub">un Pod par noeud</text>
+
+  <path d="M450,170 L180,256" fill="none" stroke="#326CE5" stroke-width="2" marker-end="url(#arrowBlue)"/>
+  <path d="M450,170 L450,256" fill="none" stroke="#326CE5" stroke-width="2" marker-end="url(#arrowBlue)"/>
+  <path d="M450,170 L720,256" fill="none" stroke="#326CE5" stroke-width="2" marker-end="url(#arrowBlue)"/>
+
+  <!-- Node 1 -->
+  <rect x="60" y="260" width="240" height="140" rx="14" fill="#F7F8FA" stroke="#667AA0" stroke-width="1.8"/>
+  <text x="180" y="288" text-anchor="middle" class="node-name">Noeud 1</text>
+  <rect x="110" y="310" width="140" height="70" rx="10" fill="#E8F0FE" stroke="#326CE5" stroke-width="1.8"/>
+  <text x="180" y="341" text-anchor="middle" class="pod-name">Pod node-exporter</text>
+  <text x="180" y="363" text-anchor="middle" class="pod-ip">10.244.1.1</text>
+
+  <!-- Node 2 -->
+  <rect x="330" y="260" width="240" height="140" rx="14" fill="#F7F8FA" stroke="#667AA0" stroke-width="1.8"/>
+  <text x="450" y="288" text-anchor="middle" class="node-name">Noeud 2</text>
+  <rect x="380" y="310" width="140" height="70" rx="10" fill="#E8F0FE" stroke="#326CE5" stroke-width="1.8"/>
+  <text x="450" y="341" text-anchor="middle" class="pod-name">Pod node-exporter</text>
+  <text x="450" y="363" text-anchor="middle" class="pod-ip">10.244.1.2</text>
+
+  <!-- Node 3 -->
+  <rect x="600" y="260" width="240" height="140" rx="14" fill="#F7F8FA" stroke="#667AA0" stroke-width="1.8"/>
+  <text x="720" y="288" text-anchor="middle" class="node-name">Noeud 3</text>
+  <rect x="650" y="310" width="140" height="70" rx="10" fill="#E8F0FE" stroke="#326CE5" stroke-width="1.8"/>
+  <text x="720" y="341" text-anchor="middle" class="pod-name">Pod node-exporter</text>
+  <text x="720" y="363" text-anchor="middle" class="pod-ip">10.244.1.3</text>
+
+  <rect x="150" y="440" width="600" height="84" rx="12" fill="#F0F6FF" stroke="#326CE5" stroke-width="1.5" stroke-dasharray="8 5"/>
+  <text x="450" y="470" text-anchor="middle" class="callout">Nouveau noeud → Pod ajouté automatiquement ; noeud retiré → Pod supprimé.</text>
+  <text x="450" y="492" text-anchor="middle" class="callout">Sélection des noeuds : nodeSelector, affinités ou tolerations (taints).</text>
+  <text x="450" y="514" text-anchor="middle" class="callout">Typiquement utilisé pour les agents d'infrastructure : collecte de logs, métriques, CNI…</text>
+</svg>
