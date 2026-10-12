@@ -26,5 +26,6 @@ Il faut saisir deux notions : les **containers** et **l'orchestration**.
 18. [La mise à l'échelle](Mise-a-l-echelle)
 19. [Les volumes persistants (PV & PVC)](Volumes-persistants)
 20. [Le RBAC](RBAC)
-21. [Noeud maître vs noeud esclave](Noeud-maitre-vs-noeud-esclave)
-22. [kubectl](kubectl)
+21. [Helm](Helm)
+22. [Noeud maître vs noeud esclave](Noeud-maitre-vs-noeud-esclave)
+23. [kubectl](kubectl)

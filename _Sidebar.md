@@ -21,5 +21,6 @@
 - [La mise à l'échelle](Mise-a-l-echelle)
 - [Les volumes persistants (PV & PVC)](Volumes-persistants)
 - [Le RBAC](RBAC)
+- [Helm](Helm)
 - [Noeud maître vs noeud esclave](Noeud-maitre-vs-noeud-esclave)
 - [kubectl](kubectl)

@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 600" width="1060" height="600" role="img" aria-labelledby="helm-title helm-desc">
+  <title id="helm-title">Helm : du chart à la release</title>
+  <desc id="helm-desc">Un dépôt fournit un chart (templates + Chart.yaml + values.yaml) ; des values le surchargent ; Helm rend les templates et applique les objets dans le cluster, formant une release.</desc>
+  <style>
+    text { font-family: Helvetica, Arial, sans-serif; }
+    .title { font-size: 26px; font-weight: bold; fill: #326CE5; }
+    .box-title { font-size: 17px; font-weight: bold; }
+    .box-title-lg { font-size: 22px; font-weight: bold; fill: #1A4FA0; }
+    .sub { font-size: 11px; fill: #888888; }
+    .item { font-size: 12px; fill: #4A5A78; }
+    .mono { font-size: 12px; fill: #666666; font-family: "DejaVu Sans Mono", Consolas, monospace; }
+    .edge { font-size: 11px; font-weight: bold; fill: #326CE5; }
+  </style>
+  <defs>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#326CE5"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1060" height="600" fill="#FFFFFF"/>
+  <text x="530" y="48" text-anchor="middle" class="title">Helm : du chart à la release</text>
+
+  <!-- Repositories -->
+  <rect x="60" y="90" width="250" height="90" rx="14" fill="#F0F2F7" stroke="#667AA0" stroke-width="1.8"/>
+  <text x="185" y="124" text-anchor="middle" class="box-title" fill="#3E4A61">Dépôts (repositories)</text>
+  <text x="185" y="148" text-anchor="middle" class="sub">Artifact Hub, Bitnami…</text>
+
+  <path d="M185,180 L185,246" fill="none" stroke="#326CE5" stroke-width="2.2" marker-end="url(#arrowBlue)"/>
+  <text x="197" y="218" class="edge">helm pull</text>
+
+  <!-- Chart -->
+  <rect x="60" y="250" width="250" height="150" rx="14" fill="#FFF4E5" stroke="#E8A33D" stroke-width="2"/>
+  <text x="185" y="284" text-anchor="middle" class="box-title" fill="#B5731A">Chart</text>
+  <text x="185" y="314" text-anchor="middle" class="mono">Chart.yaml</text>
+  <text x="185" y="336" text-anchor="middle" class="mono">values.yaml</text>
+  <text x="185" y="358" text-anchor="middle" class="mono">templates/</text>
+  <text x="185" y="380" text-anchor="middle" class="mono">charts/ (dépendances)</text>
+
+  <!-- Values -->
+  <rect x="60" y="440" width="250" height="120" rx="14" fill="#F3E9FB" stroke="#7E57C2" stroke-width="2"/>
+  <text x="185" y="474" text-anchor="middle" class="box-title" fill="#6A3D9A">Values (surcharges)</text>
+  <text x="185" y="504" text-anchor="middle" class="mono">-f values-prod.yaml</text>
+  <text x="185" y="526" text-anchor="middle" class="mono">--set replicaCount=3</text>
+
+  <!-- Helm -->
+  <rect x="400" y="250" width="180" height="310" rx="16" fill="#E8F0FE" stroke="#326CE5" stroke-width="2.4"/>
+  <text x="490" y="296" text-anchor="middle" class="box-title-lg">Helm</text>
+  <text x="490" y="320" text-anchor="middle" class="sub">moteur de rendu</text>
+  <line x1="422" y1="340" x2="558" y2="340" stroke="#BBD0F0" stroke-width="1.4"/>
+  <text x="490" y="372" text-anchor="middle" class="item">helm install</text>
+  <text x="490" y="396" text-anchor="middle" class="item">helm upgrade</text>
+  <text x="490" y="420" text-anchor="middle" class="item">helm rollback</text>
+  <text x="490" y="444" text-anchor="middle" class="item">helm uninstall</text>
+  <line x1="422" y1="464" x2="558" y2="464" stroke="#BBD0F0" stroke-width="1.4"/>
+  <text x="490" y="492" text-anchor="middle" class="sub">rend les templates</text>
+  <text x="490" y="512" text-anchor="middle" class="sub">avec les values</text>
+
+  <!-- Cluster -->
+  <rect x="700" y="250" width="300" height="310" rx="16" fill="#E9F7EF" stroke="#2E9E5B" stroke-width="2.4"/>
+  <text x="850" y="296" text-anchor="middle" class="box-title" fill="#1F7A45">Cluster Kubernetes</text>
+  <text x="850" y="320" text-anchor="middle" class="sub">Release : les objets déployés</text>
+  <line x1="724" y1="340" x2="976" y2="340" stroke="#BFE3CE" stroke-width="1.4"/>
+  <text x="850" y="372" text-anchor="middle" class="item">Deployment</text>
+  <text x="850" y="396" text-anchor="middle" class="item">Service</text>
+  <text x="850" y="420" text-anchor="middle" class="item">Ingress</text>
+  <text x="850" y="444" text-anchor="middle" class="item">ConfigMap / Secret</text>
+  <line x1="724" y1="464" x2="976" y2="464" stroke="#BFE3CE" stroke-width="1.4"/>
+  <text x="850" y="492" text-anchor="middle" class="sub">un chart → plusieurs releases</text>
+  <text x="850" y="512" text-anchor="middle" class="sub">même chart, valeurs différentes</text>
+
+  <!-- Edges -->
+  <path d="M310,325 L396,325" fill="none" stroke="#326CE5" stroke-width="2.2" marker-end="url(#arrowBlue)"/>
+  <text x="353" y="315" text-anchor="middle" class="edge">templates</text>
+
+  <path d="M310,500 L396,500" fill="none" stroke="#326CE5" stroke-width="2.2" marker-end="url(#arrowBlue)"/>
+  <text x="353" y="490" text-anchor="middle" class="edge">surchargent</text>
+
+  <path d="M580,405 L696,405" fill="none" stroke="#326CE5" stroke-width="2.2" marker-end="url(#arrowBlue)"/>
+  <text x="638" y="395" text-anchor="middle" class="edge">via l'API k8s</text>
+</svg>
