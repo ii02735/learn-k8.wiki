@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" width="960" height="620" role="img" aria-labelledby="pod-title pod-desc">
+  <title id="pod-title">Anatomie d'un Pod Kubernetes</title>
+  <desc id="pod-desc">Un Pod contenant deux containers (app et sidecar) qui partagent le même réseau et les mêmes volumes.</desc>
+  <style>
+    text { font-family: Helvetica, Arial, sans-serif; }
+    .title { font-size: 30px; font-weight: bold; fill: #326CE5; }
+    .pod-label { font-size: 24px; font-weight: bold; fill: #326CE5; }
+    .ip { font-size: 15px; fill: #555555; font-family: "DejaVu Sans Mono", Consolas, monospace; }
+    .ct-kind { font-size: 14px; fill: #666666; }
+    .ct-name { font-size: 20px; font-weight: bold; fill: #1A4FA0; }
+    .shared-title { font-size: 15px; font-weight: bold; fill: #4A5A78; }
+    .bar-title { font-size: 16px; font-weight: bold; }
+    .bar-sub { font-size: 14px; fill: #666666; }
+    .caption { font-size: 15px; font-style: italic; fill: #555555; }
+  </style>
+
+  <rect x="0" y="0" width="960" height="620" fill="#FFFFFF"/>
+  <text x="480" y="48" text-anchor="middle" class="title">Anatomie d'un Pod</text>
+
+  <!-- Pod -->
+  <rect x="120" y="90" width="720" height="440" rx="20" fill="#F7FAFF" stroke="#326CE5" stroke-width="2.5"/>
+  <text x="152" y="132" class="pod-label">Pod</text>
+  <text x="808" y="132" text-anchor="end" class="ip">IP : 10.244.1.5</text>
+
+  <!-- Containers -->
+  <rect x="170" y="170" width="290" height="140" rx="12" fill="#E8F0FE" stroke="#326CE5" stroke-width="1.8"/>
+  <text x="315" y="228" text-anchor="middle" class="ct-kind">container</text>
+  <text x="315" y="262" text-anchor="middle" class="ct-name">app</text>
+
+  <rect x="500" y="170" width="290" height="140" rx="12" fill="#E8F0FE" stroke="#326CE5" stroke-width="1.8"/>
+  <text x="645" y="228" text-anchor="middle" class="ct-kind">container</text>
+  <text x="645" y="262" text-anchor="middle" class="ct-name">sidecar</text>
+
+  <!-- Shared resources -->
+  <rect x="150" y="320" width="660" height="190" rx="14" fill="#FFFFFF" stroke="#8899AA" stroke-width="1.6" stroke-dasharray="8 5"/>
+  <text x="166" y="345" class="shared-title">Ressources partagées du Pod</text>
+
+  <rect x="175" y="360" width="610" height="62" rx="10" fill="#FFF4E5" stroke="#E8A33D" stroke-width="1.6"/>
+  <text x="480" y="388" text-anchor="middle" class="bar-title" fill="#B5731A">Réseau partagé</text>
+  <text x="480" y="410" text-anchor="middle" class="bar-sub">même IP · communication via localhost</text>
+
+  <rect x="175" y="434" width="610" height="62" rx="10" fill="#E9F7EF" stroke="#2E9E5B" stroke-width="1.6"/>
+  <text x="480" y="462" text-anchor="middle" class="bar-title" fill="#1F7A45">Volumes partagés</text>
+  <text x="480" y="484" text-anchor="middle" class="bar-sub">montés dans chaque container</text>
+
+  <text x="480" y="575" text-anchor="middle" class="caption">Tous les containers d'un Pod partagent le même réseau et les mêmes volumes.</text>
+</svg>

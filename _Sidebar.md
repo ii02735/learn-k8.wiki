@@ -6,5 +6,6 @@
 - [L'architecture de k8s](Architecture-de-k8)
 - [Les composants de k8s](Composants-de-k8)
 - [Les namespaces](Namespaces)
+- [Les pods](Pods)
 - [Noeud maître vs noeud esclave](Noeud-maitre-vs-noeud-esclave)
 - [kubectl](kubectl)
