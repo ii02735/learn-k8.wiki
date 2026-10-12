@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" width="900" height="600" role="img" aria-labelledby="cj-title cj-desc">
+  <title id="cj-title">CronJob : planifier des Jobs à intervalles réguliers</title>
+  <desc id="cj-desc">Un schedule cron déclenche un CronJob, qui crée un Job à chaque déclenchement ; le Job d'aujourd'hui exécute un Pod, les autres sont terminés ou planifiés.</desc>
+  <style>
+    text { font-family: Helvetica, Arial, sans-serif; }
+    .title { font-size: 26px; font-weight: bold; fill: #326CE5; }
+    .box-name { font-size: 17px; font-weight: bold; }
+    .mono { font-size: 13px; fill: #555555; font-family: "DejaVu Sans Mono", Consolas, monospace; }
+    .sub { font-size: 12px; fill: #666666; }
+    .edge-label { font-size: 12px; font-style: italic; fill: #666666; }
+    .group-label { font-size: 13px; font-weight: bold; fill: #4A5A78; }
+    .callout { font-size: 13px; fill: #2A4A7A; }
+  </style>
+  <defs>
+    <marker id="arrowOrange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#E8A33D"/>
+    </marker>
+    <marker id="arrowGrey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#93A1B8"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#326CE5"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="900" height="600" fill="#FFFFFF"/>
+  <text x="450" y="48" text-anchor="middle" class="title">CronJob : planifier des Jobs à intervalles réguliers</text>
+
+  <!-- Schedule -->
+  <rect x="60" y="110" width="190" height="90" rx="12" fill="#F0F2F7" stroke="#667AA0" stroke-width="1.8"/>
+  <text x="155" y="148" text-anchor="middle" class="box-name" fill="#3E4A61">Schedule</text>
+  <text x="155" y="174" text-anchor="middle" class="mono">0 2 * * *</text>
+  <text x="155" y="220" text-anchor="middle" class="sub">chaque jour à 02:00</text>
+
+  <path d="M250,150 L336,150" fill="none" stroke="#E8A33D" stroke-width="2.2" marker-end="url(#arrowOrange)"/>
+  <text x="293" y="140" text-anchor="middle" class="edge-label">déclenche</text>
+
+  <!-- CronJob -->
+  <rect x="340" y="110" width="270" height="100" rx="16" fill="#FFF4E5" stroke="#E8A33D" stroke-width="2"/>
+  <text x="475" y="146" text-anchor="middle" class="box-name" fill="#B5731A">CronJob sauvegarde</text>
+  <text x="475" y="172" text-anchor="middle" class="mono">schedule: 0 2 * * *</text>
+  <text x="475" y="194" text-anchor="middle" class="mono">concurrencyPolicy: Forbid</text>
+
+  <!-- Jobs group -->
+  <rect x="40" y="248" width="800" height="152" rx="14" fill="#FFFFFF" stroke="#8899AA" stroke-width="1.6" stroke-dasharray="8 5"/>
+  <text x="58" y="270" class="group-label">Chaque déclenchement crée un Job</text>
+
+  <path d="M475,210 L165,286" fill="none" stroke="#93A1B8" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arrowGrey)"/>
+  <path d="M475,210 L425,286" fill="none" stroke="#E8A33D" stroke-width="2.2" marker-end="url(#arrowOrange)"/>
+  <path d="M475,210 L685,286" fill="none" stroke="#93A1B8" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arrowGrey)"/>
+
+  <rect x="60" y="290" width="210" height="90" rx="12" fill="#FFFFFF" stroke="#3FB950" stroke-width="1.8"/>
+  <text x="165" y="328" text-anchor="middle" class="box-name" fill="#1F7A3D">Job — hier</text>
+  <text x="165" y="354" text-anchor="middle" class="sub" fill="#2E7D32">terminé ✓</text>
+
+  <rect x="320" y="290" width="210" height="90" rx="12" fill="#FFFFFF" stroke="#E8A33D" stroke-width="1.8"/>
+  <text x="425" y="328" text-anchor="middle" class="box-name" fill="#B5731A">Job — aujourd'hui</text>
+  <text x="425" y="354" text-anchor="middle" class="sub" fill="#B5731A">en cours</text>
+
+  <rect x="580" y="290" width="210" height="90" rx="12" fill="#F7F8FA" stroke="#93A1B8" stroke-width="1.6" stroke-dasharray="7 4"/>
+  <text x="685" y="328" text-anchor="middle" class="box-name" fill="#5A6A85">Job — demain</text>
+  <text x="685" y="354" text-anchor="middle" class="sub" fill="#777777">planifié</text>
+
+  <path d="M425,380 L425,428" fill="none" stroke="#326CE5" stroke-width="2" marker-end="url(#arrowBlue)"/>
+
+  <rect x="345" y="430" width="160" height="80" rx="12" fill="#E8F0FE" stroke="#326CE5" stroke-width="1.8"/>
+  <text x="425" y="466" text-anchor="middle" class="box-name" fill="#1A4FA0">Pod backup</text>
+  <text x="425" y="490" text-anchor="middle" class="sub">s'exécute, puis s'arrête</text>
+
+  <rect x="150" y="534" width="600" height="54" rx="12" fill="#F0F6FF" stroke="#326CE5" stroke-width="1.5" stroke-dasharray="8 5"/>
+  <text x="450" y="558" text-anchor="middle" class="callout">Chaque déclenchement crée un Job horodaté (ex. sauvegarde-28313840).</text>
+  <text x="450" y="576" text-anchor="middle" class="callout">Forbid évite les chevauchements ; l'historique est limité (successfulJobsHistoryLimit).</text>
+</svg>

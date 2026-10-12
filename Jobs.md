@@ -59,38 +59,17 @@ spec:
 > [!NOTE]
 > `ttlSecondsAfterFinished` permet de **supprimer automatiquement** le Job et ses Pods quelques secondes après sa fin (utile pour nettoyer les clusters).
 
-## Le CronJob : un Job planifié
+## Et pour planifier ? Le CronJob
 
-Un **CronJob** planifie des Jobs **à intervalles réguliers**, comme `cron` sous Linux.
+Pour exécuter un Job **régulièrement** (sauvegarde de nuit, envoi d'e-mails, purge de logs…), on utilise un **CronJob** : à chaque déclenchement, il **crée un Job** qui exécute le travail, puis se termine.
 
-- `spec.schedule` suit le **format cron** : `"*/30 * * * *"` (toutes les 30 min), `"0 2 * * *"` (chaque jour à 2 h du matin)…
-- À chaque déclenchement, le CronJob **crée un Job** qui exécute le travail.
-
-```yaml
-apiVersion: batch/v1
-kind: CronJob
-metadata:
-  name: sauvegarde
-spec:
-  schedule: "0 2 * * *"
-  jobTemplate:
-    spec:
-      template:
-        spec:
-          restartPolicy: OnFailure
-          containers:
-            - name: backup
-              image: busybox
-              command: ["sh", "-c", "echo sauvegarde effectuee"]
-```
-
-**Quand l'utiliser ?** pour les tâches **récurrentes** : sauvegardes de nuit, envoi d'e-mails, purge de logs, rotation des certificats…
+→ Le détail (format `schedule`, `concurrencyPolicy`, `startingDeadlineSeconds`, historique, manifeste) est sur la page [Les CronJobs](CronJobs).
 
 ## Ne pas confondre les workloads
 
 - **Deployment / ReplicaSet** : des Pods **permanents**, maintenus vivants en permanence (*services*).
 - **Job** : des Pods **à durée finie**, jusqu'au succès (*batch*).
-- **CronJob** : des **Jobs planifiés** à intervalles réguliers.
+- **CronJob** : des **Jobs planifiés** à intervalles réguliers (voir [Les CronJobs](CronJobs)).
 - **DaemonSet** : un Pod permanent **sur chaque noeud**.
 - **StatefulSet** : des Pods avec **identité et stockage stables** (bases de données…).
 
