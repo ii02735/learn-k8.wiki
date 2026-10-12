@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 580" width="1040" height="580" role="img" aria-labelledby="hpa-title hpa-desc">
+  <title id="hpa-title">Boucle du HorizontalPodAutoscaler</title>
+  <desc id="hpa-desc">Les Pods exposent des métriques au Metrics Server, dont le HPA se sert pour ajuster le nombre de réplicas du Deployment, qui crée ou supprime des Pods.</desc>
+  <style>
+    text { font-family: Helvetica, Arial, sans-serif; }
+    .title { font-size: 27px; font-weight: bold; fill: #326CE5; }
+    .box-name { font-size: 18px; font-weight: bold; fill: #1A4FA0; }
+    .box-sub { font-size: 13px; fill: #666666; }
+    .mono { font-size: 13px; fill: #666666; font-family: "DejaVu Sans Mono", Consolas, monospace; }
+    .edge { font-size: 13px; font-weight: bold; }
+    .callout { font-size: 14px; fill: #2A4A7A; }
+  </style>
+  <defs>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#326CE5"/>
+    </marker>
+    <marker id="arrowGrey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#667AA0"/>
+    </marker>
+    <marker id="arrowOrange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#E8A33D"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1040" height="580" fill="#FFFFFF"/>
+  <text x="520" y="48" text-anchor="middle" class="title">HPA : ajuster automatiquement le nombre de réplicas</text>
+
+  <!-- Pods -->
+  <rect x="40" y="210" width="170" height="100" rx="14" fill="#E8F0FE" stroke="#326CE5" stroke-width="1.8"/>
+  <text x="125" y="252" text-anchor="middle" class="box-name">Pods</text>
+  <text x="125" y="278" text-anchor="middle" class="mono">app=web</text>
+
+  <path d="M210,260 L266,260" fill="none" stroke="#326CE5" stroke-width="2" marker-end="url(#arrowBlue)"/>
+  <text x="240" y="250" text-anchor="middle" class="edge" fill="#326CE5">métriques</text>
+
+  <!-- Metrics Server -->
+  <rect x="270" y="210" width="170" height="100" rx="14" fill="#EEF3FF" stroke="#667AA0" stroke-width="1.8"/>
+  <text x="355" y="252" text-anchor="middle" class="box-name">Metrics Server</text>
+  <text x="355" y="278" text-anchor="middle" class="box-sub">CPU · mémoire</text>
+
+  <path d="M440,260 L516,260" fill="none" stroke="#667AA0" stroke-width="2" marker-end="url(#arrowGrey)"/>
+  <text x="480" y="250" text-anchor="middle" class="edge" fill="#667AA0">metrics API</text>
+
+  <!-- HPA -->
+  <rect x="520" y="190" width="200" height="140" rx="16" fill="#FFF4E5" stroke="#E8A33D" stroke-width="2"/>
+  <text x="620" y="228" text-anchor="middle" class="box-name">HPA</text>
+  <text x="620" y="256" text-anchor="middle" class="mono">cible : CPU 70 %</text>
+  <text x="620" y="280" text-anchor="middle" class="mono">min 2 · max 10</text>
+  <text x="620" y="306" text-anchor="middle" class="box-sub">boucle de contrôle</text>
+
+  <path d="M720,260 L816,260" fill="none" stroke="#E8A33D" stroke-width="2.2" marker-end="url(#arrowOrange)"/>
+  <text x="770" y="250" text-anchor="middle" class="edge" fill="#B5731A">ajuste les réplicas</text>
+
+  <!-- Deployment -->
+  <rect x="820" y="210" width="180" height="100" rx="14" fill="#E8F0FE" stroke="#326CE5" stroke-width="1.8"/>
+  <text x="910" y="252" text-anchor="middle" class="box-name">Deployment web</text>
+  <text x="910" y="278" text-anchor="middle" class="box-sub">replicas ajustés</text>
+
+  <!-- Return loop -->
+  <path d="M910,310 L910,430 L125,430 L125,314" fill="none" stroke="#E8A33D" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrowOrange)"/>
+  <text x="520" y="455" text-anchor="middle" class="edge" fill="#B5731A">crée / supprime des Pods</text>
+
+  <rect x="170" y="480" width="700" height="70" rx="12" fill="#F0F6FF" stroke="#326CE5" stroke-width="1.5" stroke-dasharray="8 5"/>
+  <text x="520" y="508" text-anchor="middle" class="callout">réplicas désirés = ceil( réplicas actuels × métrique actuelle / métrique cible )</text>
+  <text x="520" y="532" text-anchor="middle" class="callout">Le scale-down est lissé (fenêtre de stabilisation de 5 min par défaut).</text>
+</svg>

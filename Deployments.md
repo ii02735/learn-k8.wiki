@@ -83,6 +83,8 @@ Comme pour un ReplicaSet :
 - **manuellement** : `kubectl scale deployment web --replicas=5`
 - **automatiquement** : via un **HorizontalPodAutoscaler (HPA)**
 
+→ Le détail (manuel vs HPA, fonctionnement, VPA, Cluster Autoscaler) est sur [La mise à l'échelle](Mise-a-l-echelle).
+
 > [!NOTE]
 > Un Deployment ne gère que des applications **sans état**. Pour une application **avec état** (base de données, file de messages…), on utilise un **StatefulSet** ; pour un agent présent sur chaque noeud, un **DaemonSet**.
 

@@ -74,6 +74,8 @@ Le nombre de réplicas peut être ajusté :
 - **manuellement**, en modifiant `spec.replicas` ou via `kubectl scale`
 - **automatiquement**, via un **HorizontalPodAutoscaler (HPA)** qui ajuste `replicas` selon la charge (CPU, mémoire, métriques personnalisées…)
 
+→ Le détail (manuel vs HPA, fonctionnement, VPA, Cluster Autoscaler) est sur [La mise à l'échelle](Mise-a-l-echelle).
+
 ## Les commandes principales
 
 - Lister les ReplicaSets : `kubectl get replicasets` (ou `kubectl get rs`)
