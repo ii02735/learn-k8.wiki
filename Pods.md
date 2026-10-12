@@ -152,6 +152,8 @@ Il existe trois types de sondes, qui répondent à trois questions différentes 
 - **`readinessProbe`** (disponibilité) : « le container est-il prêt à recevoir du trafic ? ». En cas d'échec, le Pod est **retiré des endpoints** des Services (il ne reçoit plus de requêtes) mais **n'est pas redémarré**. Pratique pendant un démarrage lent ou une surcharge temporaire.
 - **`startupProbe`** (démarrage) : pour les applications **lentes à démarrer**. Tant qu'elle n'a pas réussi, les sondes `liveness` et `readiness` sont **désactivées**, ce qui évite un redémarrage prématuré.
 
+![Comparaison entre livenessProbe et readinessProbe](images/probes.svg)
+
 #### Comment sonder un container ?
 
 - `httpGet` : une requête HTTP `GET` sur un `path` et un `port` ; un code **200 à 399** est un succès.

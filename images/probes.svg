@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 615" width="1000" height="615" role="img" aria-labelledby="probes-title probes-desc">
+  <title id="probes-title">livenessProbe vs readinessProbe</title>
+  <desc id="probes-desc">Comparaison : un échec de livenessProbe redémarre le container, tandis qu'un échec de readinessProbe le retire des endpoints du Service sans le redémarrer.</desc>
+  <style>
+    text { font-family: Helvetica, Arial, sans-serif; }
+    .title { font-size: 30px; font-weight: bold; fill: #326CE5; }
+    .h-a { font-size: 21px; font-weight: bold; fill: #FFFFFF; }
+    .sub-a { font-size: 15px; font-style: italic; fill: #7A2E2E; }
+    .sub-b { font-size: 15px; font-style: italic; fill: #1F7A45; }
+    .ct-kind { font-size: 14px; fill: #666666; }
+    .ct-name { font-size: 20px; font-weight: bold; fill: #1A4FA0; }
+    .box-name { font-size: 18px; font-weight: bold; }
+    .box-sub { font-size: 13px; fill: #666666; }
+    .edge { font-size: 13px; fill: #888888; }
+    .loop { font-size: 14px; font-weight: bold; fill: #C0392B; }
+    .traffic { font-size: 13px; fill: #2E9E5B; }
+    .callout-a-1 { font-size: 16px; font-weight: bold; fill: #C0392B; }
+    .callout-a-2 { font-size: 15px; fill: #7A2E2E; }
+    .callout-a-3 { font-size: 13px; font-style: italic; fill: #B03A3A; }
+    .callout-b-1 { font-size: 16px; font-weight: bold; fill: #1F7A45; }
+    .callout-b-2 { font-size: 15px; fill: #2E7A4E; }
+    .callout-b-3 { font-size: 13px; font-style: italic; fill: #2E7A4E; }
+    .summary { font-size: 15px; fill: #555555; }
+  </style>
+  <defs>
+    <clipPath id="clipA"><rect x="40" y="80" width="440" height="470" rx="18"/></clipPath>
+    <clipPath id="clipB"><rect x="520" y="80" width="440" height="470" rx="18"/></clipPath>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#326CE5"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#D64545"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2E9E5B"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1000" height="615" fill="#FFFFFF"/>
+  <text x="500" y="50" text-anchor="middle" class="title">livenessProbe vs readinessProbe</text>
+
+  <!-- Panel A : liveness -->
+  <rect x="40" y="80" width="440" height="470" rx="18" fill="#FFF7F7" stroke="#D64545" stroke-width="2"/>
+  <rect x="40" y="80" width="440" height="58" fill="#D64545" clip-path="url(#clipA)"/>
+  <text x="260" y="118" text-anchor="middle" class="h-a">livenessProbe (vitalité)</text>
+  <text x="260" y="172" text-anchor="middle" class="sub-a">Le container est-il encore vivant ?</text>
+
+  <rect x="80" y="200" width="140" height="110" rx="12" fill="#E8F0FE" stroke="#326CE5" stroke-width="1.6"/>
+  <text x="150" y="255" text-anchor="middle" class="ct-kind">container</text>
+  <text x="150" y="288" text-anchor="middle" class="ct-name">app</text>
+
+  <rect x="300" y="200" width="140" height="110" rx="12" fill="#EEF3FF" stroke="#326CE5" stroke-width="1.6" stroke-dasharray="7 4"/>
+  <text x="370" y="255" text-anchor="middle" class="box-name" fill="#326CE5">kubelet</text>
+  <text x="370" y="282" text-anchor="middle" class="box-sub">sur le noeud</text>
+
+  <path d="M300,240 L224,240" fill="none" stroke="#326CE5" stroke-width="2" marker-end="url(#arrowBlue)"/>
+  <text x="262" y="230" text-anchor="middle" class="edge">sonde</text>
+
+  <path d="M370,310 L370,355 L150,355 L150,314" fill="none" stroke="#D64545" stroke-width="2.5" marker-end="url(#arrowRed)"/>
+  <text x="260" y="378" text-anchor="middle" class="loop">redémarre le container</text>
+
+  <rect x="70" y="400" width="380" height="120" rx="12" fill="#FDECEC" stroke="#D64545" stroke-width="1.5" stroke-dasharray="8 5"/>
+  <text x="260" y="435" text-anchor="middle" class="callout-a-1">Échec répété</text>
+  <text x="260" y="463" text-anchor="middle" class="callout-a-2">→ le container est redémarré</text>
+  <text x="260" y="490" text-anchor="middle" class="callout-a-3">→ CrashLoopBackOff si ça boucle</text>
+
+  <!-- Panel B : readiness -->
+  <rect x="520" y="80" width="440" height="470" rx="18" fill="#F4FBF7" stroke="#2E9E5B" stroke-width="2"/>
+  <rect x="520" y="80" width="440" height="58" fill="#2E9E5B" clip-path="url(#clipB)"/>
+  <text x="740" y="118" text-anchor="middle" class="h-a">readinessProbe (disponibilité)</text>
+  <text x="740" y="172" text-anchor="middle" class="sub-b">Le container est-il prêt à recevoir du trafic ?</text>
+
+  <rect x="560" y="200" width="140" height="110" rx="12" fill="#FFF4E5" stroke="#E8A33D" stroke-width="1.6"/>
+  <text x="630" y="255" text-anchor="middle" class="box-name" fill="#B5731A">Service</text>
+  <text x="630" y="282" text-anchor="middle" class="box-sub">web-svc</text>
+
+  <rect x="780" y="200" width="140" height="110" rx="12" fill="#E8F0FE" stroke="#326CE5" stroke-width="1.6"/>
+  <text x="850" y="255" text-anchor="middle" class="ct-kind">container</text>
+  <text x="850" y="288" text-anchor="middle" class="ct-name">app</text>
+
+  <path d="M700,235 L776,235" fill="none" stroke="#2E9E5B" stroke-width="2.5" marker-end="url(#arrowGreen)"/>
+  <text x="738" y="225" text-anchor="middle" class="traffic">trafic</text>
+
+  <path d="M700,290 L776,290" fill="none" stroke="#D64545" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrowRed)"/>
+  <line x1="731" y1="282" x2="747" y2="298" stroke="#D64545" stroke-width="3"/>
+  <line x1="747" y1="282" x2="731" y2="298" stroke="#D64545" stroke-width="3"/>
+
+  <rect x="550" y="400" width="380" height="120" rx="12" fill="#E9F7EF" stroke="#2E9E5B" stroke-width="1.5" stroke-dasharray="8 5"/>
+  <text x="740" y="435" text-anchor="middle" class="callout-b-1">Échec de la sonde</text>
+  <text x="740" y="463" text-anchor="middle" class="callout-b-2">→ retiré des endpoints (plus de trafic)</text>
+  <text x="740" y="490" text-anchor="middle" class="callout-b-3">→ le container n'est pas redémarré</text>
+
+  <text x="500" y="585" text-anchor="middle" class="summary">En résumé : la livenessProbe redémarre le container, la readinessProbe régule le trafic.</text>
+</svg>
