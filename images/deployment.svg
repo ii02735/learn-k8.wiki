@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 660" width="900" height="660" role="img" aria-labelledby="dep-title dep-desc">
+  <title id="dep-title">Deployment : ReplicaSets, révisions et rolling update</title>
+  <desc id="dep-desc">Un Deployment pilote une révision active (ReplicaSet v2, 3 réplicas) et conserve la révision précédente (ReplicaSet v1, 0 réplica) pour le rollback.</desc>
+  <style>
+    text { font-family: Helvetica, Arial, sans-serif; }
+    .title { font-size: 27px; font-weight: bold; fill: #326CE5; }
+    .dep-name { font-size: 20px; font-weight: bold; fill: #1A4FA0; }
+    .dep-spec { font-size: 14px; fill: #555555; font-family: "DejaVu Sans Mono", Consolas, monospace; }
+    .rev-active { font-size: 13px; font-style: italic; fill: #326CE5; }
+    .rev-old { font-size: 13px; font-style: italic; fill: #888888; }
+    .rs-name { font-size: 18px; font-weight: bold; }
+    .rs-sub { font-size: 14px; fill: #555555; }
+    .rs-img { font-size: 13px; fill: #666666; font-family: "DejaVu Sans Mono", Consolas, monospace; }
+    .pod-kind { font-size: 13px; fill: #666666; }
+    .pod-name { font-size: 16px; font-weight: bold; fill: #1A4FA0; }
+    .callout { font-size: 14px; fill: #7A5A1A; }
+  </style>
+  <defs>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#326CE5"/>
+    </marker>
+    <marker id="arrowGrey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#999999"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="900" height="660" fill="#FFFFFF"/>
+  <text x="450" y="48" text-anchor="middle" class="title">Deployment : ReplicaSets, révisions et rolling update</text>
+
+  <!-- Deployment -->
+  <rect x="300" y="80" width="300" height="100" rx="16" fill="#E8F0FE" stroke="#326CE5" stroke-width="2"/>
+  <text x="450" y="118" text-anchor="middle" class="dep-name">Deployment</text>
+  <text x="450" y="144" text-anchor="middle" class="dep-spec">replicas: 3</text>
+  <text x="450" y="166" text-anchor="middle" class="dep-spec">strategy: RollingUpdate</text>
+
+  <!-- Arrows to ReplicaSets -->
+  <path d="M450,180 L600,246" fill="none" stroke="#326CE5" stroke-width="2" marker-end="url(#arrowBlue)"/>
+  <path d="M450,180 L265,246" fill="none" stroke="#999999" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrowGrey)"/>
+
+  <!-- Active ReplicaSet -->
+  <text x="600" y="240" text-anchor="middle" class="rev-active">révision active</text>
+  <rect x="440" y="250" width="320" height="100" rx="14" fill="#E8F0FE" stroke="#326CE5" stroke-width="2"/>
+  <text x="600" y="286" text-anchor="middle" class="rs-name" fill="#1A4FA0">ReplicaSet (v2)</text>
+  <text x="600" y="312" text-anchor="middle" class="rs-sub">réplicas : 3</text>
+  <text x="600" y="334" text-anchor="middle" class="rs-img">nginx:1.28</text>
+
+  <!-- Previous ReplicaSet -->
+  <text x="265" y="240" text-anchor="middle" class="rev-old">révision précédente</text>
+  <rect x="120" y="250" width="290" height="100" rx="14" fill="#F2F2F2" stroke="#999999" stroke-width="1.6" stroke-dasharray="7 4"/>
+  <text x="265" y="286" text-anchor="middle" class="rs-name" fill="#666666">ReplicaSet (v1)</text>
+  <text x="265" y="312" text-anchor="middle" class="rs-sub">réplicas : 0</text>
+  <text x="265" y="334" text-anchor="middle" class="rs-img">nginx:1.27</text>
+
+  <!-- Pods of active ReplicaSet -->
+  <path d="M600,350 L410,426" fill="none" stroke="#326CE5" stroke-width="1.6" marker-end="url(#arrowBlue)"/>
+  <path d="M600,350 L600,426" fill="none" stroke="#326CE5" stroke-width="1.6" marker-end="url(#arrowBlue)"/>
+  <path d="M600,350 L790,426" fill="none" stroke="#326CE5" stroke-width="1.6" marker-end="url(#arrowBlue)"/>
+
+  <rect x="335" y="430" width="150" height="110" rx="14" fill="#FFFFFF" stroke="#326CE5" stroke-width="1.8"/>
+  <text x="410" y="468" text-anchor="middle" class="pod-kind">Pod</text>
+  <text x="410" y="498" text-anchor="middle" class="pod-name">web-1</text>
+
+  <rect x="525" y="430" width="150" height="110" rx="14" fill="#FFFFFF" stroke="#326CE5" stroke-width="1.8"/>
+  <text x="600" y="468" text-anchor="middle" class="pod-kind">Pod</text>
+  <text x="600" y="498" text-anchor="middle" class="pod-name">web-2</text>
+
+  <rect x="715" y="430" width="150" height="110" rx="14" fill="#FFFFFF" stroke="#326CE5" stroke-width="1.8"/>
+  <text x="790" y="468" text-anchor="middle" class="pod-kind">Pod</text>
+  <text x="790" y="498" text-anchor="middle" class="pod-name">web-3</text>
+
+  <rect x="120" y="560" width="660" height="72" rx="12" fill="#FFF4E5" stroke="#E8A33D" stroke-width="1.5" stroke-dasharray="8 5"/>
+  <text x="450" y="590" text-anchor="middle" class="callout">Chaque modification du modèle de Pod crée une nouvelle révision (ReplicaSet).</text>
+  <text x="450" y="614" text-anchor="middle" class="callout">Le rolling update bascule progressivement les Pods vers la nouvelle révision.</text>
+</svg>
