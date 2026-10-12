@@ -4,6 +4,8 @@ Kubernetes (ou k8s) est un projet proposé par Google pour **déployer des conta
 
 Il faut saisir deux notions : les **containers** et **l'orchestration**.
 
+Pour un **résumé de chaque section**, voir la [Vue d'ensemble](Vue-d-ensemble).
+
 ## Sommaire
 
 1. [Les containers](Les-containers)
