@@ -19,5 +19,6 @@
 - [Le Gateway API](Gateway-API)
 - [La mise à l'échelle](Mise-a-l-echelle)
 - [Les volumes persistants (PV & PVC)](Volumes-persistants)
+- [Le RBAC](RBAC)
 - [Noeud maître vs noeud esclave](Noeud-maitre-vs-noeud-esclave)
 - [kubectl](kubectl)

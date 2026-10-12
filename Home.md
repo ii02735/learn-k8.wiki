@@ -24,5 +24,6 @@ Il faut saisir deux notions : les **containers** et **l'orchestration**.
 16. [Le Gateway API](Gateway-API)
 17. [La mise à l'échelle](Mise-a-l-echelle)
 18. [Les volumes persistants (PV & PVC)](Volumes-persistants)
-19. [Noeud maître vs noeud esclave](Noeud-maitre-vs-noeud-esclave)
-20. [kubectl](kubectl)
+19. [Le RBAC](RBAC)
+20. [Noeud maître vs noeud esclave](Noeud-maitre-vs-noeud-esclave)
+21. [kubectl](kubectl)
