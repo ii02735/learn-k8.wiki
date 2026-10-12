@@ -1,0 +1,14 @@
+# Kubernetes (k8s)
+
+Kubernetes (ou k8s) est un projet proposé par Google pour **déployer des containers en production**.
+
+Il faut saisir deux notions : les **containers** et **l'orchestration**.
+
+## Sommaire
+
+1. [Les containers](Les-containers)
+2. [L'orchestration](L-orchestration)
+3. [L'architecture de k8s](Architecture-de-k8)
+4. [Les composants de k8s](Composants-de-k8)
+5. [Noeud maître vs noeud esclave](Noeud-maitre-vs-noeud-esclave)
+6. [kubectl](kubectl)
