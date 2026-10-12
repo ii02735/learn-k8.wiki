@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 660" width="1000" height="660" role="img" aria-labelledby="pv-title pv-desc">
+  <title id="pv-title">PV &amp; PVC : un stockage qui survit aux Pods</title>
+  <desc id="pv-desc">Un Pod monte un PersistentVolumeClaim, qui se lie à un PersistentVolume, lequel repose sur un stockage réel ; une StorageClass peut provisionner le PV dynamiquement.</desc>
+  <style>
+    text { font-family: Helvetica, Arial, sans-serif; }
+    .title { font-size: 26px; font-weight: bold; fill: #326CE5; }
+    .box-name { font-size: 16px; font-weight: bold; }
+    .mono { font-size: 11px; fill: #666666; font-family: "DejaVu Sans Mono", Consolas, monospace; }
+    .hint { font-size: 12px; fill: #888888; }
+    .edge { font-size: 11px; font-weight: bold; fill: #7E57C2; }
+    .edge-grey { font-size: 11px; font-weight: bold; fill: #667AA0; }
+    .callout { font-size: 13px; fill: #2A4A7A; }
+  </style>
+  <defs>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7E57C2"/>
+    </marker>
+    <marker id="arrowOrange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#E8A33D"/>
+    </marker>
+    <marker id="arrowGrey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#667AA0"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1000" height="660" fill="#FFFFFF"/>
+  <text x="500" y="48" text-anchor="middle" class="title">PV &amp; PVC : un stockage qui survit aux Pods</text>
+
+  <!-- StorageClass -->
+  <rect x="330" y="100" width="340" height="80" rx="14" fill="#FFF4E5" stroke="#E8A33D" stroke-width="2"/>
+  <text x="500" y="132" text-anchor="middle" class="box-name" fill="#B5731A">StorageClass</text>
+  <text x="500" y="156" text-anchor="middle" class="mono">standard (provisioner)</text>
+
+  <path d="M500,180 L700,256" fill="none" stroke="#E8A33D" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrowOrange)"/>
+  <text x="622" y="200" text-anchor="middle" class="hint" font-style="italic">provisionne le PV</text>
+
+  <!-- Pod -->
+  <rect x="50" y="260" width="180" height="130" rx="14" fill="#F7F8FA" stroke="#667AA0" stroke-width="1.8"/>
+  <text x="140" y="298" text-anchor="middle" class="box-name" fill="#1A4FA0">Pod app</text>
+  <text x="140" y="324" text-anchor="middle" class="hint">container nginx</text>
+  <text x="140" y="348" text-anchor="middle" class="mono">mountPath: /data</text>
+  <text x="140" y="370" text-anchor="middle" class="mono">claimName: data</text>
+
+  <path d="M230,325 L326,325" fill="none" stroke="#7E57C2" stroke-width="2" marker-end="url(#arrowPurple)"/>
+  <text x="278" y="315" text-anchor="middle" class="edge">claimName</text>
+
+  <!-- PVC -->
+  <rect x="330" y="260" width="200" height="130" rx="14" fill="#F3F0FA" stroke="#7E57C2" stroke-width="2"/>
+  <text x="430" y="298" text-anchor="middle" class="box-name" fill="#5E35B1">PVC data</text>
+  <text x="430" y="324" text-anchor="middle" class="mono">requests: 5Gi</text>
+  <text x="430" y="346" text-anchor="middle" class="mono">accessModes: RWO</text>
+  <text x="430" y="368" text-anchor="middle" class="mono">namespace: default</text>
+
+  <path d="M530,325 L606,325" fill="none" stroke="#7E57C2" stroke-width="2" marker-end="url(#arrowPurple)"/>
+  <text x="568" y="315" text-anchor="middle" class="edge">bind</text>
+
+  <!-- PV -->
+  <rect x="610" y="260" width="200" height="130" rx="14" fill="#F3F0FA" stroke="#7E57C2" stroke-width="2"/>
+  <text x="710" y="298" text-anchor="middle" class="box-name" fill="#5E35B1">PV pv-data</text>
+  <text x="710" y="324" text-anchor="middle" class="mono">capacity: 5Gi</text>
+  <text x="710" y="346" text-anchor="middle" class="mono">reclaimPolicy: Retain</text>
+  <text x="710" y="368" text-anchor="middle" class="mono">storageClass: manual</text>
+
+  <path d="M710,390 L710,446" fill="none" stroke="#667AA0" stroke-width="2" marker-end="url(#arrowGrey)"/>
+  <text x="760" y="422" text-anchor="middle" class="edge-grey">repose sur</text>
+
+  <!-- Backend storage -->
+  <rect x="610" y="450" width="200" height="85" rx="12" fill="#F0F2F7" stroke="#667AA0" stroke-width="1.8"/>
+  <text x="710" y="486" text-anchor="middle" class="box-name" fill="#3E4A61">Stockage réel</text>
+  <text x="710" y="510" text-anchor="middle" class="hint">disque, NFS, cloud…</text>
+
+  <rect x="70" y="565" width="860" height="74" rx="12" fill="#F0F6FF" stroke="#326CE5" stroke-width="1.5" stroke-dasharray="8 5"/>
+  <text x="500" y="592" text-anchor="middle" class="callout">Un PVC est une demande de stockage ; il se lie (bind) à un PV qui l'exauce.</text>
+  <text x="500" y="614" text-anchor="middle" class="callout">PV et PVC ont une durée de vie indépendante des Pods : les données survivent aux redémarrages.</text>
+  <text x="500" y="636" text-anchor="middle" class="callout">Sans PV préexistant, une StorageClass provisionne le PV automatiquement (provisionnement dynamique).</text>
+</svg>
