@@ -7,6 +7,7 @@
 - [Les composants de k8s](Composants-de-k8)
 - [Les namespaces](Namespaces)
 - [Les pods](Pods)
+- [Les sondes et le cycle de vie](Sondes-et-cycle-de-vie)
 - [Les ReplicaSets](ReplicaSets)
 - [Les Deployments](Deployments)
 - [Les Jobs](Jobs)

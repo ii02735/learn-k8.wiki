@@ -38,19 +38,9 @@ Un Pod **ne se répare pas tout seul** : s'il meurt, il n'est pas recréé. C'es
 
 ## Le cycle de vie d'un Pod
 
-Un Pod passe par différentes **phases** (`status.phase`) :
+Un Pod est **éphémère** : il passe par des **phases** (`Pending`, `Running`, `Succeeded`, `Failed`, `Unknown`), expose des **conditions** (`PodScheduled`, `Initialized`, `ContainersReady`, `Ready`) et redémarre ses containers selon sa **`restartPolicy`** (`Always`, `OnFailure`, `Never`).
 
-- `Pending` : le Pod est accepté, mais les containers ne sont pas encore tous démarrés (image en cours de téléchargement, planification en cours…)
-- `Running` : le Pod est planifié sur un noeud et au moins un container tourne
-- `Succeeded` : tous les containers se sont terminés avec succès (cas des tâches)
-- `Failed` : au moins un container s'est terminé en erreur
-- `Unknown` : l'état du Pod ne peut pas être déterminé (problème de communication avec le noeud)
-
-La **politique de redémarrage** (`restartPolicy`) définit quand un container est relancé :
-
-- `Always` (par défaut) : le container est toujours redémarré
-- `OnFailure` : le container est redémarré uniquement en cas d'échec
-- `Never` : le container n'est jamais redémarré
+Pour le **détail** — les phases et conditions, les états des containers, les *init containers*, les **sondes** (`liveness`, `readiness`, `startup`) et l'**arrêt gracieux** — voir la page dédiée : [Les sondes et le cycle de vie d'un Pod](Sondes-et-cycle-de-vie).
 
 ## Les spécifications d'un Pod
 
@@ -144,65 +134,9 @@ Les champs les plus courants :
 
 ### Les sondes (*probes*)
 
-Les sondes vérifient régulièrement l'état d'un container. Petite précision : elles se définissent **au niveau de chaque container** (`spec.containers[].livenessProbe`, etc.), et non au niveau du Pod. C'est le **kubelet** du noeud qui les exécute. Un Pod n'est considéré comme **`Ready`** que lorsque **tous** ses containers le sont.
+Les sondes (`livenessProbe`, `readinessProbe`, `startupProbe`) permettent au **kubelet** de vérifier régulièrement l'état d'un container : en cas d'échec, il le **redémarre** (vitalité) ou le **retire des endpoints** d'un Service (disponibilité). Elles se définissent **au niveau de chaque container** (`spec.containers[]`), et non au niveau du Pod.
 
-Il existe trois types de sondes, qui répondent à trois questions différentes :
-
-- **`livenessProbe`** (vitalité) : « le container est-il encore vivant ? ». Après plusieurs échecs, le kubelet **redémarre le container**. À réserver aux blocages (*deadlock*) qu'un redémarrage peut résoudre.
-- **`readinessProbe`** (disponibilité) : « le container est-il prêt à recevoir du trafic ? ». En cas d'échec, le Pod est **retiré des endpoints** des Services (il ne reçoit plus de requêtes) mais **n'est pas redémarré**. Pratique pendant un démarrage lent ou une surcharge temporaire.
-- **`startupProbe`** (démarrage) : pour les applications **lentes à démarrer**. Tant qu'elle n'a pas réussi, les sondes `liveness` et `readiness` sont **désactivées**, ce qui évite un redémarrage prématuré.
-
-![Comparaison entre livenessProbe et readinessProbe](images/probes.svg)
-
-#### Comment sonder un container ?
-
-- `httpGet` : une requête HTTP `GET` sur un `path` et un `port` ; un code **200 à 399** est un succès.
-- `tcpSocket` : tente d'ouvrir une connexion **TCP** sur un port.
-- `exec` : exécute une **commande** dans le container ; un code de sortie **0** est un succès.
-- `grpc` : appelle un endpoint gRPC de *health checking*.
-
-#### Les paramètres de réglage
-
-- `initialDelaySeconds` : délai avant la première sonde (défaut : `0`)
-- `periodSeconds` : intervalle entre deux sondes (défaut : `10`)
-- `timeoutSeconds` : délai maximal d'une sonde (défaut : `1`)
-- `successThreshold` : nombre de succès consécutifs pour repasser à `Ready` (défaut : `1` ; forcé à `1` pour les sondes `liveness` et `startup`)
-- `failureThreshold` : nombre d'échecs consécutifs avant de considérer la sonde en échec (défaut : `3`)
-
-```yaml
-containers:
-  - name: app
-    image: nginx:1.27
-    ports:
-      - name: http
-        containerPort: 80
-    startupProbe:
-      httpGet:
-        path: /
-        port: http
-      failureThreshold: 30
-      periodSeconds: 5
-    livenessProbe:
-      httpGet:
-        path: /healthz
-        port: http
-      periodSeconds: 10
-    readinessProbe:
-      httpGet:
-        path: /ready
-        port: http
-      periodSeconds: 5
-      failureThreshold: 2
-```
-
-#### Bonnes pratiques
-
-- Toujours définir une **`readinessProbe`** pour une application exposée par un Service.
-- Ne **jamais** mettre une dépendance externe (base de données, API tierce) dans une `livenessProbe` : une panne externe ferait alors redémarrer tous les Pods en boucle. Utiliser une `readinessProbe` à la place.
-- Utiliser une **`startupProbe`** pour les applications lentes, afin de réserver la `liveness` aux containers réellement bloqués.
-- Éviter les seuils trop agressifs (`timeoutSeconds` trop court, `failureThreshold` trop bas) qui provoquent des redémarrages inutiles.
-
-:warning: Une `livenessProbe` mal réglée peut provoquer une **boucle de redémarrage** (`CrashLoopBackOff`).
+Pour le détail des trois types, des modes de sonde (`httpGet`, `tcpSocket`, `exec`, `grpc`), des paramètres et des bonnes pratiques : [Les sondes et le cycle de vie d'un Pod](Sondes-et-cycle-de-vie).
 
 ### Autres champs utiles
 

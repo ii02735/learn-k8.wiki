@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 580" width="1060" height="580" role="img" aria-labelledby="cv-title cv-desc">
+  <title id="cv-title">Cycle de vie d'un Pod : phases, sondes et arrêt gracieux</title>
+  <desc id="cv-desc">Les phases d'un Pod (Pending, Running, Succeeded, Failed) et la vie d'un container : startupProbe au démarrage, livenessProbe et readinessProbe en service, puis arrêt gracieux (preStop, SIGTERM, SIGKILL).</desc>
+  <style>
+    text { font-family: Helvetica, Arial, sans-serif; }
+    .title { font-size: 26px; font-weight: bold; fill: #326CE5; }
+    .sec { font-size: 13px; font-weight: bold; fill: #3E4A61; }
+    .ph-name { font-size: 15px; font-weight: bold; }
+    .ph-sub { font-size: 11px; fill: #888888; }
+    .bar-name { font-size: 12px; font-weight: bold; }
+    .bar-sub { font-size: 10px; }
+    .bar-title { font-size: 11px; font-weight: bold; }
+    .tick-label { font-size: 11px; fill: #555555; }
+    .grace { font-size: 11px; font-style: italic; fill: #C0392B; }
+    .callout { font-size: 13px; }
+  </style>
+  <defs>
+    <marker id="arrowGrey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#667AA0"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#326CE5"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1060" height="580" fill="#FFFFFF"/>
+  <text x="530" y="48" text-anchor="middle" class="title">Cycle de vie d'un Pod : phases, sondes et arrêt gracieux</text>
+
+  <!-- Phases -->
+  <text x="60" y="112" class="sec">Le Pod — phases (status.phase)</text>
+
+  <rect x="120" y="130" width="170" height="60" rx="12" fill="#F0F2F7" stroke="#667AA0" stroke-width="1.8"/>
+  <text x="205" y="156" text-anchor="middle" class="ph-name" fill="#3E4A61">Pending</text>
+  <text x="205" y="176" text-anchor="middle" class="ph-sub">(en attente)</text>
+
+  <path d="M290,160 L356,160" fill="none" stroke="#326CE5" stroke-width="2" marker-end="url(#arrowBlue)"/>
+
+  <rect x="360" y="130" width="170" height="60" rx="12" fill="#E8F0FE" stroke="#326CE5" stroke-width="1.8"/>
+  <text x="445" y="156" text-anchor="middle" class="ph-name" fill="#1A4FA0">Running</text>
+  <text x="445" y="176" text-anchor="middle" class="ph-sub">(en cours)</text>
+
+  <path d="M530,160 L616,128" fill="none" stroke="#326CE5" stroke-width="2" marker-end="url(#arrowBlue)"/>
+  <path d="M530,160 L616,203" fill="none" stroke="#326CE5" stroke-width="2" marker-end="url(#arrowBlue)"/>
+
+  <rect x="620" y="100" width="170" height="60" rx="12" fill="#E9F7EF" stroke="#2E9E5B" stroke-width="1.8"/>
+  <text x="705" y="126" text-anchor="middle" class="ph-name" fill="#1F7A45">Succeeded</text>
+  <text x="705" y="146" text-anchor="middle" class="ph-sub">(terminé avec succès)</text>
+
+  <rect x="620" y="175" width="170" height="60" rx="12" fill="#FDECEC" stroke="#D64545" stroke-width="1.8"/>
+  <text x="705" y="201" text-anchor="middle" class="ph-name" fill="#C0392B">Failed</text>
+  <text x="705" y="221" text-anchor="middle" class="ph-sub">(au moins un échec)</text>
+
+  <!-- Container lifecycle -->
+  <text x="60" y="290" class="sec">La vie d'un container</text>
+
+  <text x="210" y="354" text-anchor="middle" class="bar-title" fill="#B5731A">Démarrage</text>
+  <text x="560" y="354" text-anchor="middle" class="bar-title" fill="#1A4FA0">En service</text>
+  <text x="890" y="354" text-anchor="middle" class="bar-title" fill="#C0392B">Arrêt gracieux</text>
+
+  <rect x="100" y="362" width="220" height="36" rx="8" fill="#FFF4E5" stroke="#E8A33D" stroke-width="1.8"/>
+  <text x="210" y="385" text-anchor="middle" class="bar-name" fill="#B5731A">startupProbe</text>
+
+  <rect x="320" y="362" width="480" height="36" rx="8" fill="#E8F0FE" stroke="#326CE5" stroke-width="1.8"/>
+  <text x="560" y="385" text-anchor="middle" class="bar-name" fill="#1A4FA0">livenessProbe + readinessProbe</text>
+
+  <rect x="800" y="362" width="180" height="36" rx="8" fill="#FDECEC" stroke="#D64545" stroke-width="1.8"/>
+  <text x="890" y="381" text-anchor="middle" class="bar-name" fill="#C0392B">arrêt</text>
+  <text x="890" y="393" text-anchor="middle" class="bar-sub" fill="#B03A3A">preStop → SIGTERM</text>
+
+  <!-- Timeline -->
+  <line x1="80" y1="430" x2="985" y2="430" stroke="#667AA0" stroke-width="2" marker-end="url(#arrowGrey)"/>
+  <line x1="100" y1="430" x2="100" y2="446" stroke="#667AA0" stroke-width="1.6"/>
+  <line x1="320" y1="430" x2="320" y2="446" stroke="#667AA0" stroke-width="1.6"/>
+  <line x1="800" y1="430" x2="800" y2="446" stroke="#667AA0" stroke-width="1.6"/>
+  <line x1="980" y1="430" x2="980" y2="446" stroke="#667AA0" stroke-width="1.6"/>
+  <text x="100" y="464" text-anchor="middle" class="tick-label">démarrage</text>
+  <text x="320" y="464" text-anchor="middle" class="tick-label">startup OK / Ready</text>
+  <text x="800" y="464" text-anchor="middle" class="tick-label">SIGTERM</text>
+  <text x="980" y="464" text-anchor="middle" class="tick-label">SIGKILL</text>
+  <text x="890" y="486" text-anchor="middle" class="grace">terminationGracePeriodSeconds</text>
+
+  <rect x="100" y="500" width="860" height="64" rx="12" fill="#FDECEC" stroke="#D64545" stroke-width="1.5" stroke-dasharray="8 5"/>
+  <text x="530" y="526" text-anchor="middle" class="callout" fill="#8A2E2E">Échec de la livenessProbe → le container est redémarré (CrashLoopBackOff s'il boucle).</text>
+  <text x="530" y="548" text-anchor="middle" class="callout" fill="#8A2E2E">Échec de la readinessProbe → retiré des endpoints du Service, sans redémarrage.</text>
+</svg>
