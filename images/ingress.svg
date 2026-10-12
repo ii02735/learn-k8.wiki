@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" width="1000" height="600" role="img" aria-labelledby="ing-title ing-desc">
+  <title id="ing-title">Ingress : router le trafic HTTP (L7) vers les Services</title>
+  <desc id="ing-desc">Un client atteint un Ingress qui applique des règles de routage par hôte et par chemin vers deux Services, frontend et api, qui exposent des Pods.</desc>
+  <style>
+    text { font-family: Helvetica, Arial, sans-serif; }
+    .title { font-size: 26px; font-weight: bold; fill: #326CE5; }
+    .box-name { font-size: 20px; font-weight: bold; fill: #1A4FA0; }
+    .mono { font-size: 12px; fill: #555555; font-family: "DejaVu Sans Mono", Consolas, monospace; }
+    .client { font-size: 17px; font-weight: bold; fill: #3E4A61; }
+    .client-sub { font-size: 13px; fill: #666666; }
+    .svc-name { font-size: 15px; font-weight: bold; fill: #B5731A; }
+    .svc-sub { font-size: 13px; fill: #666666; }
+    .pod-name { font-size: 12px; font-weight: bold; fill: #1A4FA0; }
+    .edge { font-size: 12px; font-weight: bold; }
+    .callout { font-size: 13px; fill: #2A4A7A; }
+  </style>
+  <defs>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#326CE5"/>
+    </marker>
+    <marker id="arrowOrange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#E8A33D"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1000" height="600" fill="#FFFFFF"/>
+  <text x="500" y="48" text-anchor="middle" class="title">Ingress : router le trafic HTTP (L7) vers les Services</text>
+
+  <!-- Client -->
+  <rect x="50" y="230" width="150" height="100" rx="12" fill="#F0F2F7" stroke="#667AA0" stroke-width="1.8"/>
+  <text x="125" y="268" text-anchor="middle" class="client">Client</text>
+  <text x="125" y="292" text-anchor="middle" class="client-sub">Internet</text>
+
+  <path d="M200,280 L286,280" fill="none" stroke="#326CE5" stroke-width="2.2" marker-end="url(#arrowBlue)"/>
+  <text x="243" y="270" text-anchor="middle" class="edge" fill="#326CE5">HTTPS</text>
+
+  <!-- Ingress -->
+  <rect x="290" y="140" width="300" height="310" rx="16" fill="#E8F0FE" stroke="#326CE5" stroke-width="2"/>
+  <text x="315" y="182" class="box-name">Ingress</text>
+  <text x="315" y="208" class="mono">ingressClassName: nginx</text>
+  <text x="315" y="232" class="mono">host: app.example.com</text>
+  <text x="315" y="264" class="mono">path: /      → frontend:80</text>
+  <text x="315" y="290" class="mono">path: /api   → api:8080</text>
+  <text x="315" y="322" class="mono">tls: app-tls (Secret)</text>
+  <text x="315" y="346" class="mono">pathType: Prefix</text>
+
+  <path d="M590,196 L676,182" fill="none" stroke="#326CE5" stroke-width="2" marker-end="url(#arrowBlue)"/>
+  <path d="M590,388 L676,388" fill="none" stroke="#326CE5" stroke-width="2" marker-end="url(#arrowBlue)"/>
+
+  <!-- Service frontend -->
+  <rect x="680" y="140" width="260" height="80" rx="12" fill="#FFF4E5" stroke="#E8A33D" stroke-width="1.8"/>
+  <text x="810" y="176" text-anchor="middle" class="svc-name">Service frontend</text>
+  <text x="810" y="200" text-anchor="middle" class="svc-sub">port 80</text>
+
+  <path d="M810,220 L745,238" fill="none" stroke="#326CE5" stroke-width="1.6" marker-end="url(#arrowBlue)"/>
+  <path d="M810,220 L865,238" fill="none" stroke="#326CE5" stroke-width="1.6" marker-end="url(#arrowBlue)"/>
+
+  <rect x="690" y="240" width="110" height="55" rx="10" fill="#E8F0FE" stroke="#326CE5" stroke-width="1.6"/>
+  <text x="745" y="273" text-anchor="middle" class="pod-name">Pod</text>
+  <rect x="810" y="240" width="110" height="55" rx="10" fill="#E8F0FE" stroke="#326CE5" stroke-width="1.6"/>
+  <text x="865" y="273" text-anchor="middle" class="pod-name">Pod</text>
+
+  <!-- Service api -->
+  <rect x="680" y="348" width="260" height="80" rx="12" fill="#FFF4E5" stroke="#E8A33D" stroke-width="1.8"/>
+  <text x="810" y="384" text-anchor="middle" class="svc-name">Service api</text>
+  <text x="810" y="408" text-anchor="middle" class="svc-sub">port 8080</text>
+
+  <path d="M810,428 L745,446" fill="none" stroke="#326CE5" stroke-width="1.6" marker-end="url(#arrowBlue)"/>
+  <path d="M810,428 L865,446" fill="none" stroke="#326CE5" stroke-width="1.6" marker-end="url(#arrowBlue)"/>
+
+  <rect x="690" y="448" width="110" height="55" rx="10" fill="#E8F0FE" stroke="#326CE5" stroke-width="1.6"/>
+  <text x="745" y="481" text-anchor="middle" class="pod-name">Pod</text>
+  <rect x="810" y="448" width="110" height="55" rx="10" fill="#E8F0FE" stroke="#326CE5" stroke-width="1.6"/>
+  <text x="865" y="481" text-anchor="middle" class="pod-name">Pod</text>
+
+  <rect x="100" y="522" width="800" height="62" rx="12" fill="#F0F6FF" stroke="#326CE5" stroke-width="1.5" stroke-dasharray="8 5"/>
+  <text x="500" y="548" text-anchor="middle" class="callout">L'Ingress n'est que la règle : c'est l'Ingress Controller (nginx, Traefik…) qui route réellement le trafic.</text>
+  <text x="500" y="570" text-anchor="middle" class="callout">Un seul point d'entrée pour plusieurs Services, avec routage par hôte / chemin et terminaison TLS.</text>
+</svg>

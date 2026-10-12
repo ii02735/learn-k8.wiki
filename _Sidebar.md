@@ -15,6 +15,7 @@
 - [Les StatefulSets](StatefulSets)
 - [Les ConfigMaps et Secrets](ConfigMaps-et-Secrets)
 - [Les Services](Services)
+- [Les Ingress](Ingress)
 - [La mise à l'échelle](Mise-a-l-echelle)
 - [Noeud maître vs noeud esclave](Noeud-maitre-vs-noeud-esclave)
 - [kubectl](kubectl)
