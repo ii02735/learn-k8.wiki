@@ -22,13 +22,26 @@ Les Pods sont **éphémères** : à chaque recréation (mise à jour, redémarra
 
 ## Les types de Service
 
-- **`ClusterIP`** (par défaut) : une IP virtuelle joignable **uniquement depuis le cluster**. Idéal pour la communication entre services.
-- **`NodePort`** : expose le Service sur un **port fixe** de **chaque noeud** (plage `30000-32767`). Joignable de l'extérieur via `http://<IP-du-noeud>:<nodePort>`.
-- **`LoadBalancer`** : demande au fournisseur Cloud de provisionner un **load balancer externe** (AWS, GCP, Azure…). Il inclut un `NodePort` et un `ClusterIP`.
-- **`ExternalName`** : ne route rien ; renvoie simplement un **CNAME** vers un nom DNS externe.
+**`ClusterIP`** (par défaut) : une IP virtuelle joignable **uniquement depuis le cluster**.
+- **Quand ?** pour la communication **interne** entre services, sans exposition à l'extérieur.
+- **Exemple** : le frontend `web` appelle la base de données via `http://db-svc:5432`. C'est le type le plus courant : les autres types sont construits par-dessus.
+
+**`NodePort`** : expose le Service sur un **port fixe** (`30000-32767`) de **chaque noeud**.
+- **Quand ?** pour joindre un Service depuis l'extérieur quand on **n'a pas de load balancer** (bare-metal, minikube, homelab).
+- **Exemple** : `http://192.168.1.10:30080` — l'IP d'un noeud, suivie du port du Service.
+
+**`LoadBalancer`** : demande au fournisseur Cloud de **provisionner un load balancer externe** (AWS, GCP, Azure…).
+- **Quand ?** pour **exposer publiquement** une application en production sur un cloud.
+- **Exemple** : une API publique joignable via l'URL fournie par le cloud. Derrière le rideau, le Service reste un `ClusterIP` + `NodePort`.
+
+**`ExternalName`** : un simple **alias DNS** (CNAME) vers un nom externe ; ne route aucun trafic.
+- **Quand ?** pour désigner un service **hors du cluster** sous un nom interne stable.
+- **Exemple** : faire pointer `billing-svc` vers `billing.example.com`, puis remplacer l'un par l'autre sans toucher au code de l'application.
 
 > [!NOTE]
 > `NodePort` et `LoadBalancer` exposent l'application **en L4** (TCP/UDP). Pour du routage **HTTP/HTTPS en L7** (par hôte ou par chemin), on utilise un **Ingress**, placé devant des Services `ClusterIP`.
+
+**En résumé :** `ClusterIP` pour l'interne, `NodePort` sans cloud, `LoadBalancer` pour exposer en production, `ExternalName` pour un simple alias DNS.
 
 ## Le DNS interne
 
