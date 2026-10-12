@@ -52,7 +52,105 @@ La **politique de redémarrage** (`restartPolicy`) définit quand un container e
 - `OnFailure` : le container est redémarré uniquement en cas d'échec
 - `Never` : le container n'est jamais redémarré
 
-## Un exemple de manifeste
+## Les spécifications d'un Pod
+
+Un Pod se décrit dans un manifeste YAML, principalement sous la clé `spec`. Voici les champs les plus utiles au niveau d'un container.
+
+### Les ports
+
+```yaml
+spec:
+  containers:
+    - name: app
+      image: nginx:1.27
+      ports:
+        - name: http
+          containerPort: 80
+          protocol: TCP
+```
+
+- `containerPort` : le port sur lequel écoute le container. C'est une **information de documentation** : cela ne publie rien à l'extérieur du cluster.
+- `name` : nomme le port pour pouvoir le référencer (utilisé par les Services et les sondes).
+- `protocol` : `TCP` (par défaut), `UDP` ou `SCTP`.
+- `hostPort` : publie le port directement sur le noeud. À **éviter** : cela entre en conflit avec le *scheduler* et empêche de faire tourner plusieurs réplicas sur le même noeud.
+
+:warning: `containerPort` ne suffit pas à exposer une application : c'est un **Service** (ou un **Ingress**) qui rend un Pod joignable.
+
+### La gestion des ressources
+
+On déclare pour chaque container les ressources qu'il **demande** (`requests`) et qu'il ne peut pas **dépasser** (`limits`) :
+
+```yaml
+resources:
+  requests:
+    cpu: "250m"
+    memory: "128Mi"
+  limits:
+    cpu: "500m"
+    memory: "256Mi"
+```
+
+- **`requests`** : la quantité **garantie** à la planification. Le *scheduler* s'en sert pour choisir un noeud qui a assez de ressources libres.
+- **`limits`** : le **plafond**. En cas de dépassement, le CPU est **bridé** (*throttled*) et la mémoire déclenche un `OOMKilled`.
+
+Les unités :
+
+- **CPU** : en coeurs (`1`) ou en millicoeurs (`250m` = 0,25 coeur).
+- **Mémoire** : en octets avec le suffixe binaire `Mi`/`Gi` (recommandé) ou décimal `M`/`G`.
+
+Ces valeurs déterminent la **classe de QoS** du Pod :
+
+- `Guaranteed` : `requests` = `limits` pour tous les containers (la plus prioritaire)
+- `Burstable` : `requests` < `limits`
+- `BestEffort` : aucune `request` ni `limit` (la première sacrifiée en cas de pression mémoire)
+
+> [!NOTE]
+> Si tu définis une `limit` sans `request`, Kubernetes recopie la `limit` dans la `request`.
+
+:warning: Sans `limit`, un container peut **épuiser la mémoire du noeud** et déstabiliser les autres Pods.
+
+### Les security contexts
+
+On peut durcir la sécurité à deux niveaux : le Pod (`spec.securityContext`) et chaque container (`spec.containers[].securityContext`).
+
+```yaml
+spec:
+  securityContext:
+    runAsUser: 1000
+    runAsGroup: 3000
+    fsGroup: 2000
+  containers:
+    - name: app
+      image: nginx:1.27
+      securityContext:
+        runAsNonRoot: true
+        readOnlyRootFilesystem: true
+        allowPrivilegeEscalation: false
+        capabilities:
+          drop: ["ALL"]
+```
+
+Les champs les plus courants :
+
+- `runAsUser` / `runAsGroup` : l'UID / GID avec lequel le container s'exécute.
+- `runAsNonRoot` : refuse de démarrer si l'image tourne en `root`. Une des protections les plus efficaces.
+- `fsGroup` : le groupe propriétaire des volumes montés (utile pour les volumes partagés).
+- `readOnlyRootFilesystem` : monte le système de fichiers du container en **lecture seule**.
+- `allowPrivilegeEscalation` : empêche l'escalade de privilèges (`false` recommandé).
+- `capabilities` : ajoute ou retire des *capacités* Linux ; `drop: ["ALL"]` retire tout.
+- `privileged` : donne tous les droits du noeud au container — à **proscrire** sauf cas très particulier.
+
+:warning: Par défaut, un container peut tourner en `root`. Il est recommandé de combiner `runAsNonRoot: true`, `readOnlyRootFilesystem: true` et `capabilities.drop: ["ALL"]`.
+
+### Autres champs utiles
+
+- `env` / `envFrom` : variables d'environnement (directement ou depuis un `ConfigMap` / `Secret`).
+- `volumeMounts` : points de montage des volumes déclarés dans `spec.volumes`.
+- `command` / `args` : remplacent l'`ENTRYPOINT` / `CMD` de l'image.
+- `imagePullPolicy` : `Always`, `IfNotPresent` ou `Never`.
+- `livenessProbe` / `readinessProbe` : sondes de vitalité et de disponibilité.
+
+## Un manifeste complet
 
 ```yaml
 apiVersion: v1
@@ -62,11 +160,41 @@ metadata:
   labels:
     app: web
 spec:
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 1000
+    fsGroup: 2000
   containers:
     - name: app
       image: nginx:1.27
       ports:
-        - containerPort: 80
+        - name: http
+          containerPort: 80
+          protocol: TCP
+      env:
+        - name: LOG_LEVEL
+          value: info
+      resources:
+        requests:
+          cpu: "250m"
+          memory: "128Mi"
+        limits:
+          cpu: "500m"
+          memory: "256Mi"
+      securityContext:
+        readOnlyRootFilesystem: true
+        allowPrivilegeEscalation: false
+        capabilities:
+          drop: ["ALL"]
+      livenessProbe:
+        httpGet:
+          path: /
+          port: http
+        initialDelaySeconds: 10
+      readinessProbe:
+        httpGet:
+          path: /
+          port: http
 ```
 
 ## Les commandes principales
