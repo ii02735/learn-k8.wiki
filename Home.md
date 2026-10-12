@@ -12,5 +12,6 @@ Il faut saisir deux notions : les **containers** et **l'orchestration**.
 4. [Les composants de k8s](Composants-de-k8)
 5. [Les namespaces](Namespaces)
 6. [Les pods](Pods)
-7. [Noeud maître vs noeud esclave](Noeud-maitre-vs-noeud-esclave)
-8. [kubectl](kubectl)
+7. [Les ReplicaSets](ReplicaSets)
+8. [Noeud maître vs noeud esclave](Noeud-maitre-vs-noeud-esclave)
+9. [kubectl](kubectl)

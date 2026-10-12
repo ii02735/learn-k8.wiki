@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 580" width="900" height="580" role="img" aria-labelledby="rs-title rs-desc">
+  <title id="rs-title">ReplicaSet : maintenir N réplicas</title>
+  <desc id="rs-desc">Un ReplicaSet avec trois réplicas désirés crée ou supprime des Pods portant le label app=web pour maintenir le nombre de réplicas.</desc>
+  <style>
+    text { font-family: Helvetica, Arial, sans-serif; }
+    .title { font-size: 30px; font-weight: bold; fill: #326CE5; }
+    .rs-name { font-size: 22px; font-weight: bold; fill: #1A4FA0; }
+    .rs-spec { font-size: 15px; fill: #555555; font-family: "DejaVu Sans Mono", Consolas, monospace; }
+    .edge { font-size: 14px; font-style: italic; fill: #326CE5; }
+    .group-label { font-size: 14px; font-weight: bold; fill: #4A5A78; }
+    .pod-kind { font-size: 13px; fill: #666666; }
+    .pod-name { font-size: 17px; font-weight: bold; fill: #1A4FA0; }
+    .callout { font-size: 14px; fill: #7A5A1A; }
+  </style>
+  <defs>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#326CE5"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="900" height="580" fill="#FFFFFF"/>
+  <text x="450" y="48" text-anchor="middle" class="title">ReplicaSet : maintenir N réplicas</text>
+
+  <!-- ReplicaSet -->
+  <rect x="280" y="90" width="340" height="120" rx="16" fill="#E8F0FE" stroke="#326CE5" stroke-width="2"/>
+  <text x="450" y="130" text-anchor="middle" class="rs-name">ReplicaSet</text>
+  <text x="450" y="160" text-anchor="middle" class="rs-spec">replicas: 3</text>
+  <text x="450" y="186" text-anchor="middle" class="rs-spec">selector: app=web</text>
+
+  <path d="M450,210 L450,276" fill="none" stroke="#326CE5" stroke-width="2" marker-end="url(#arrowBlue)"/>
+  <text x="468" y="248" class="edge">crée / supprime</text>
+
+  <!-- Pods gérés -->
+  <rect x="140" y="280" width="620" height="170" rx="14" fill="#FFFFFF" stroke="#8899AA" stroke-width="1.6" stroke-dasharray="8 5"/>
+  <text x="158" y="306" class="group-label">Pods gérés — selector: app=web</text>
+
+  <rect x="160" y="330" width="170" height="100" rx="14" fill="#FFFFFF" stroke="#326CE5" stroke-width="1.8"/>
+  <text x="245" y="362" text-anchor="middle" class="pod-kind">Pod</text>
+  <text x="245" y="392" text-anchor="middle" class="pod-name">web-1</text>
+
+  <rect x="365" y="330" width="170" height="100" rx="14" fill="#FFFFFF" stroke="#326CE5" stroke-width="1.8"/>
+  <text x="450" y="362" text-anchor="middle" class="pod-kind">Pod</text>
+  <text x="450" y="392" text-anchor="middle" class="pod-name">web-2</text>
+
+  <rect x="570" y="330" width="170" height="100" rx="14" fill="#FFFFFF" stroke="#326CE5" stroke-width="1.8"/>
+  <text x="655" y="362" text-anchor="middle" class="pod-kind">Pod</text>
+  <text x="655" y="392" text-anchor="middle" class="pod-name">web-3</text>
+
+  <rect x="140" y="470" width="620" height="80" rx="12" fill="#FFF4E5" stroke="#E8A33D" stroke-width="1.5" stroke-dasharray="8 5"/>
+  <text x="450" y="500" text-anchor="middle" class="callout">Le controller compare le nombre de Pods observés au nombre désiré (replicas)</text>
+  <text x="450" y="524" text-anchor="middle" class="callout">et crée ou supprime les Pods nécessaires.</text>
+</svg>
