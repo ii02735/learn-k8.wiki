@@ -142,13 +142,72 @@ Les champs les plus courants :
 
 :warning: Par défaut, un container peut tourner en `root`. Il est recommandé de combiner `runAsNonRoot: true`, `readOnlyRootFilesystem: true` et `capabilities.drop: ["ALL"]`.
 
+### Les sondes (*probes*)
+
+Les sondes vérifient régulièrement l'état d'un container. Petite précision : elles se définissent **au niveau de chaque container** (`spec.containers[].livenessProbe`, etc.), et non au niveau du Pod. C'est le **kubelet** du noeud qui les exécute. Un Pod n'est considéré comme **`Ready`** que lorsque **tous** ses containers le sont.
+
+Il existe trois types de sondes, qui répondent à trois questions différentes :
+
+- **`livenessProbe`** (vitalité) : « le container est-il encore vivant ? ». Après plusieurs échecs, le kubelet **redémarre le container**. À réserver aux blocages (*deadlock*) qu'un redémarrage peut résoudre.
+- **`readinessProbe`** (disponibilité) : « le container est-il prêt à recevoir du trafic ? ». En cas d'échec, le Pod est **retiré des endpoints** des Services (il ne reçoit plus de requêtes) mais **n'est pas redémarré**. Pratique pendant un démarrage lent ou une surcharge temporaire.
+- **`startupProbe`** (démarrage) : pour les applications **lentes à démarrer**. Tant qu'elle n'a pas réussi, les sondes `liveness` et `readiness` sont **désactivées**, ce qui évite un redémarrage prématuré.
+
+#### Comment sonder un container ?
+
+- `httpGet` : une requête HTTP `GET` sur un `path` et un `port` ; un code **200 à 399** est un succès.
+- `tcpSocket` : tente d'ouvrir une connexion **TCP** sur un port.
+- `exec` : exécute une **commande** dans le container ; un code de sortie **0** est un succès.
+- `grpc` : appelle un endpoint gRPC de *health checking*.
+
+#### Les paramètres de réglage
+
+- `initialDelaySeconds` : délai avant la première sonde (défaut : `0`)
+- `periodSeconds` : intervalle entre deux sondes (défaut : `10`)
+- `timeoutSeconds` : délai maximal d'une sonde (défaut : `1`)
+- `successThreshold` : nombre de succès consécutifs pour repasser à `Ready` (défaut : `1` ; forcé à `1` pour les sondes `liveness` et `startup`)
+- `failureThreshold` : nombre d'échecs consécutifs avant de considérer la sonde en échec (défaut : `3`)
+
+```yaml
+containers:
+  - name: app
+    image: nginx:1.27
+    ports:
+      - name: http
+        containerPort: 80
+    startupProbe:
+      httpGet:
+        path: /
+        port: http
+      failureThreshold: 30
+      periodSeconds: 5
+    livenessProbe:
+      httpGet:
+        path: /healthz
+        port: http
+      periodSeconds: 10
+    readinessProbe:
+      httpGet:
+        path: /ready
+        port: http
+      periodSeconds: 5
+      failureThreshold: 2
+```
+
+#### Bonnes pratiques
+
+- Toujours définir une **`readinessProbe`** pour une application exposée par un Service.
+- Ne **jamais** mettre une dépendance externe (base de données, API tierce) dans une `livenessProbe` : une panne externe ferait alors redémarrer tous les Pods en boucle. Utiliser une `readinessProbe` à la place.
+- Utiliser une **`startupProbe`** pour les applications lentes, afin de réserver la `liveness` aux containers réellement bloqués.
+- Éviter les seuils trop agressifs (`timeoutSeconds` trop court, `failureThreshold` trop bas) qui provoquent des redémarrages inutiles.
+
+:warning: Une `livenessProbe` mal réglée peut provoquer une **boucle de redémarrage** (`CrashLoopBackOff`).
+
 ### Autres champs utiles
 
 - `env` / `envFrom` : variables d'environnement (directement ou depuis un `ConfigMap` / `Secret`).
 - `volumeMounts` : points de montage des volumes déclarés dans `spec.volumes`.
 - `command` / `args` : remplacent l'`ENTRYPOINT` / `CMD` de l'image.
 - `imagePullPolicy` : `Always`, `IfNotPresent` ou `Never`.
-- `livenessProbe` / `readinessProbe` : sondes de vitalité et de disponibilité.
 
 ## Un manifeste complet
 
@@ -186,6 +245,12 @@ spec:
         allowPrivilegeEscalation: false
         capabilities:
           drop: ["ALL"]
+      startupProbe:
+        httpGet:
+          path: /
+          port: http
+        failureThreshold: 30
+        periodSeconds: 5
       livenessProbe:
         httpGet:
           path: /
