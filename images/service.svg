@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" width="1000" height="560" role="img" aria-labelledby="svc-title svc-desc">
+  <title id="svc-title">Service : une adresse stable devant des Pods éphémères</title>
+  <desc id="svc-desc">Un client atteint un Service ClusterIP stable qui sélectionne et répartit le trafic vers trois Pods portant le label app=web.</desc>
+  <style>
+    text { font-family: Helvetica, Arial, sans-serif; }
+    .title { font-size: 28px; font-weight: bold; fill: #326CE5; }
+    .client-name { font-size: 18px; font-weight: bold; fill: #3E4A61; }
+    .client-sub { font-size: 13px; fill: #666666; }
+    .svc-name { font-size: 20px; font-weight: bold; fill: #B5731A; }
+    .svc-name2 { font-size: 15px; font-weight: bold; fill: #B5731A; }
+    .mono { font-size: 13px; fill: #666666; font-family: "DejaVu Sans Mono", Consolas, monospace; }
+    .group-label { font-size: 14px; font-weight: bold; fill: #4A5A78; }
+    .pod-name { font-size: 16px; font-weight: bold; fill: #1A4FA0; }
+    .pod-ip { font-size: 13px; fill: #888888; font-family: "DejaVu Sans Mono", Consolas, monospace; }
+    .callout { font-size: 13px; fill: #2A4A7A; }
+  </style>
+  <defs>
+    <marker id="arrowOrange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#E8A33D"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#326CE5"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1000" height="560" fill="#FFFFFF"/>
+  <text x="500" y="48" text-anchor="middle" class="title">Service : une adresse stable devant des Pods éphémères</text>
+
+  <!-- Client -->
+  <rect x="50" y="210" width="150" height="100" rx="12" fill="#F0F2F7" stroke="#667AA0" stroke-width="1.8"/>
+  <text x="125" y="252" text-anchor="middle" class="client-name">Client</text>
+  <text x="125" y="278" text-anchor="middle" class="client-sub">dans le cluster</text>
+
+  <path d="M200,260 L286,260" fill="none" stroke="#E8A33D" stroke-width="2.2" marker-end="url(#arrowOrange)"/>
+
+  <!-- Service -->
+  <rect x="290" y="190" width="260" height="150" rx="16" fill="#FFF4E5" stroke="#E8A33D" stroke-width="2"/>
+  <text x="420" y="224" text-anchor="middle" class="svc-name">Service</text>
+  <text x="420" y="250" text-anchor="middle" class="svc-name2">web-svc</text>
+  <text x="420" y="278" text-anchor="middle" class="mono">ClusterIP : 10.96.0.10</text>
+  <text x="420" y="300" text-anchor="middle" class="mono">port 80 → targetPort 80</text>
+  <text x="420" y="322" text-anchor="middle" class="mono">selector: app=web</text>
+
+  <!-- Pods group -->
+  <rect x="670" y="90" width="290" height="360" rx="14" fill="#FFFFFF" stroke="#8899AA" stroke-width="1.6" stroke-dasharray="8 5"/>
+  <text x="688" y="116" class="group-label">Pods sélectionnés — app=web</text>
+
+  <rect x="700" y="140" width="230" height="90" rx="12" fill="#FFFFFF" stroke="#326CE5" stroke-width="1.8"/>
+  <text x="815" y="180" text-anchor="middle" class="pod-name">Pod web-1</text>
+  <text x="815" y="206" text-anchor="middle" class="pod-ip">10.244.1.5</text>
+
+  <rect x="700" y="250" width="230" height="90" rx="12" fill="#FFFFFF" stroke="#326CE5" stroke-width="1.8"/>
+  <text x="815" y="290" text-anchor="middle" class="pod-name">Pod web-2</text>
+  <text x="815" y="316" text-anchor="middle" class="pod-ip">10.244.1.6</text>
+
+  <rect x="700" y="360" width="230" height="90" rx="12" fill="#FFFFFF" stroke="#326CE5" stroke-width="1.8"/>
+  <text x="815" y="400" text-anchor="middle" class="pod-name">Pod web-3</text>
+  <text x="815" y="426" text-anchor="middle" class="pod-ip">10.244.1.7</text>
+
+  <!-- Service -> Pods (load balancing) -->
+  <path d="M550,265 L698,185" fill="none" stroke="#326CE5" stroke-width="2" marker-end="url(#arrowBlue)"/>
+  <path d="M550,265 L698,295" fill="none" stroke="#326CE5" stroke-width="2" marker-end="url(#arrowBlue)"/>
+  <path d="M550,265 L698,405" fill="none" stroke="#326CE5" stroke-width="2" marker-end="url(#arrowBlue)"/>
+
+  <rect x="180" y="470" width="640" height="60" rx="12" fill="#F0F6FF" stroke="#326CE5" stroke-width="1.5" stroke-dasharray="8 5"/>
+  <text x="500" y="496" text-anchor="middle" class="callout">IP + nom DNS stables : web-svc.&lt;namespace&gt;.svc.cluster.local</text>
+  <text x="500" y="518" text-anchor="middle" class="callout">Le Service répartit le trafic entre les Pods prêts (readinessProbe).</text>
+</svg>

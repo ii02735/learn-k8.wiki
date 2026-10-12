@@ -14,5 +14,6 @@ Il faut saisir deux notions : les **containers** et **l'orchestration**.
 6. [Les pods](Pods)
 7. [Les ReplicaSets](ReplicaSets)
 8. [Les Deployments](Deployments)
-9. [Noeud maître vs noeud esclave](Noeud-maitre-vs-noeud-esclave)
-10. [kubectl](kubectl)
+9. [Les Services](Services)
+10. [Noeud maître vs noeud esclave](Noeud-maitre-vs-noeud-esclave)
+11. [kubectl](kubectl)

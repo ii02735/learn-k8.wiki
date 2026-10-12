@@ -9,5 +9,6 @@
 - [Les pods](Pods)
 - [Les ReplicaSets](ReplicaSets)
 - [Les Deployments](Deployments)
+- [Les Services](Services)
 - [Noeud maître vs noeud esclave](Noeud-maitre-vs-noeud-esclave)
 - [kubectl](kubectl)
