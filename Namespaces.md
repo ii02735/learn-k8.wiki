@@ -19,27 +19,21 @@ Les namespaces permettent de :
 
 ## Ressources namespacées ou non
 
-La plupart des ressources vivent dans un namespace, mais certaines sont **globales au cluster** et n'appartiennent à aucun namespace.
+La plupart des ressources vivent dans un namespace, mais certaines sont **globales au cluster** et n'appartiennent à aucun namespace. Dans la liste ci-dessous, chaque catégorie est annotée selon sa portée :
 
-### :open_file_folder: Ressources namespacées
+- :open_file_folder: **namespacée** : la ressource appartient à un namespace précis
+- :globe_with_meridians: **globale au cluster** : la ressource est partagée à l'échelle du cluster
 
-Elles vivent dans un namespace précis. C'est le cas de la quasi-totalité des objets du quotidien :
-
-- **Workloads** : `Pod`, `Deployment`, `ReplicaSet`, `StatefulSet`, `DaemonSet`, `Job`, `CronJob`
-- **Réseau** : `Service`, `Ingress`, `NetworkPolicy`, `Endpoints`
-- **Configuration** : `ConfigMap`, `Secret`
-- **Stockage** : `PersistentVolumeClaim` (PVC)
-- **Accès** : `ServiceAccount`, `Role`, `RoleBinding`
-
-### :globe_with_meridians: Ressources non namespacées
-
-Elles sont **partagées à l'échelle du cluster** et n'appartiennent à aucun namespace :
-
-- **Noeuds** : `Node`
-- **Stockage** : `PersistentVolume` (PV), `StorageClass`
-- **Accès** : `ClusterRole`, `ClusterRoleBinding`
-- **Le namespace lui-même** : `Namespace`
-- **Extensions** : `CustomResourceDefinition`, `APIService`
+- **Workloads** :open_file_folder: : `Pod`, `Deployment`, `ReplicaSet`, `StatefulSet`, `DaemonSet`, `Job`, `CronJob`
+- **Réseau** :open_file_folder: : `Service`, `Ingress`, `NetworkPolicy`, `Endpoints`
+- **Configuration** :open_file_folder: : `ConfigMap`, `Secret`
+- **Stockage applicatif** :open_file_folder: : `PersistentVolumeClaim` (PVC)
+- **Accès** :open_file_folder: : `ServiceAccount`, `Role`, `RoleBinding`
+- **Noeuds** :globe_with_meridians: : `Node`
+- **Stockage** :globe_with_meridians: : `PersistentVolume` (PV), `StorageClass`
+- **Accès** :globe_with_meridians: : `ClusterRole`, `ClusterRoleBinding`
+- **Le namespace lui-même** :globe_with_meridians: : `Namespace`
+- **Extensions** :globe_with_meridians: : `CustomResourceDefinition`, `APIService`
 
 :warning: Certaines ressources comme les `Node` ou les `PersistentVolume` sont **globales au cluster** et ne peuvent pas être rangées dans un namespace.
 
