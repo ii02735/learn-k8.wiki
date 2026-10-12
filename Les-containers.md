@@ -23,7 +23,7 @@ La technologie des containers remonte à plusieurs décennies : **LXC** est util
 
 Il est possible de faire tourner Docker sur son PC dans un contexte **de développement local**.
 
-<img width="1884" height="804" alt="image" src="https://gist.github.com/user-attachments/assets/f35a106b-4767-450f-a200-6ab68d5aae70" />
+![Docker en développement local](images/docker-developpement-local.png)
 
 Mais les **problématiques d'un environnement en production** sont bien différentes, et l'on y rencontre :
 
@@ -32,7 +32,7 @@ Mais les **problématiques d'un environnement en production** sont bien différe
 - L'importance de la **disponibilité** : en production, l'environnement **doit fonctionner 24h/24**
 - etc.
 
-<img width="2488" height="1364" alt="image" src="https://gist.github.com/user-attachments/assets/ff50c3fc-6d0c-415f-bcbf-babc7d59975d" />
+![Contraintes d'un environnement de production](images/production.png)
 
 Il ne suffit donc pas seulement de faire tourner Docker en production pour couvrir ces contraintes.
 Il faut utiliser un **système par dessus** : **l'orchestration de containers**.

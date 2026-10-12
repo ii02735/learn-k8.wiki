@@ -33,4 +33,4 @@ Contiendra :
 
 ## Synthèse
 
-<img width="2956" height="1684" alt="image" src="https://gist.github.com/user-attachments/assets/07ec5e2a-3c69-4eee-8268-3f9bb9d9cb7c" />
+![Synthèse de l'architecture k8s](images/synthese.png)
