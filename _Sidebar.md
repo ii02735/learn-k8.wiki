@@ -16,6 +16,7 @@
 - [Les ConfigMaps et Secrets](ConfigMaps-et-Secrets)
 - [Les Services](Services)
 - [Les Ingress](Ingress)
+- [Le Gateway API](Gateway-API)
 - [La mise à l'échelle](Mise-a-l-echelle)
 - [Noeud maître vs noeud esclave](Noeud-maitre-vs-noeud-esclave)
 - [kubectl](kubectl)

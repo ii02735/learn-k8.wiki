@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 700" width="1040" height="700" role="img" aria-labelledby="gw-title gw-desc">
+  <title id="gw-title">Gateway API : un modèle de routage orienté rôles</title>
+  <desc id="gw-desc">Trois rôles gèrent chacun leurs ressources : l'infrastructure provider crée les GatewayClass, le cluster operator les Gateway, le développeur les HTTPRoute, qui pointent vers un Service et ses Pods.</desc>
+  <style>
+    text { font-family: Helvetica, Arial, sans-serif; }
+    .title { font-size: 26px; font-weight: bold; fill: #326CE5; }
+    .box-name { font-size: 20px; font-weight: bold; fill: #1A4FA0; }
+    .mono { font-size: 12px; fill: #666666; font-family: "DejaVu Sans Mono", Consolas, monospace; }
+    .hint { font-size: 12px; fill: #888888; }
+    .role { font-size: 12px; font-weight: bold; fill: #3E4A61; }
+    .svc-name { font-size: 17px; font-weight: bold; fill: #B5731A; }
+    .svc-sub { font-size: 13px; fill: #666666; }
+    .pod-name { font-size: 17px; font-weight: bold; fill: #1A4FA0; }
+    .edge { font-size: 12px; font-weight: bold; fill: #326CE5; }
+    .callout { font-size: 13px; fill: #2A4A7A; }
+  </style>
+  <defs>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#326CE5"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1040" height="700" fill="#FFFFFF"/>
+  <text x="520" y="48" text-anchor="middle" class="title">Gateway API : un modèle de routage orienté rôles</text>
+
+  <!-- Roles (left gutter) -->
+  <text x="30" y="150" class="role">Infrastructure provider</text>
+  <text x="30" y="300" class="role">Cluster operator</text>
+  <text x="30" y="485" class="role">Développeur</text>
+
+  <!-- GatewayClass -->
+  <rect x="210" y="100" width="340" height="90" rx="16" fill="#EEF3FF" stroke="#667AA0" stroke-width="2"/>
+  <text x="380" y="136" text-anchor="middle" class="box-name">GatewayClass</text>
+  <text x="380" y="162" text-anchor="middle" class="mono">controllerName: example.com/nginx</text>
+  <text x="380" y="182" text-anchor="middle" class="hint">la « classe » de la passerelle</text>
+
+  <path d="M380,190 L380,238" fill="none" stroke="#326CE5" stroke-width="2" marker-end="url(#arrowBlue)"/>
+
+  <!-- Gateway -->
+  <rect x="210" y="240" width="340" height="110" rx="16" fill="#E8F0FE" stroke="#326CE5" stroke-width="2"/>
+  <text x="380" y="278" text-anchor="middle" class="box-name">Gateway</text>
+  <text x="380" y="304" text-anchor="middle" class="mono">listeners : HTTPS 443</text>
+  <text x="380" y="324" text-anchor="middle" class="mono">tls: app-tls (Secret)</text>
+  <text x="380" y="344" text-anchor="middle" class="hint">un point d'entrée (load balancer)</text>
+
+  <path d="M380,350 L380,418" fill="none" stroke="#326CE5" stroke-width="2" marker-end="url(#arrowBlue)"/>
+  <text x="395" y="390" class="edge">s'attache (parentRefs)</text>
+
+  <!-- HTTPRoute -->
+  <rect x="210" y="420" width="340" height="120" rx="16" fill="#E8F0FE" stroke="#326CE5" stroke-width="2"/>
+  <text x="380" y="452" text-anchor="middle" class="box-name">HTTPRoute</text>
+  <text x="380" y="478" text-anchor="middle" class="mono">hostnames: app.example.com</text>
+  <text x="380" y="498" text-anchor="middle" class="mono">matches: /api → backendRefs</text>
+  <text x="380" y="518" text-anchor="middle" class="hint">route créée dans le namespace applicatif</text>
+
+  <path d="M550,450 L676,432" fill="none" stroke="#326CE5" stroke-width="2" marker-end="url(#arrowBlue)"/>
+  <text x="614" y="434" text-anchor="middle" class="edge">backendRefs</text>
+
+  <!-- Service -->
+  <rect x="680" y="380" width="300" height="90" rx="14" fill="#FFF4E5" stroke="#E8A33D" stroke-width="1.8"/>
+  <text x="830" y="416" text-anchor="middle" class="svc-name">Service api</text>
+  <text x="830" y="442" text-anchor="middle" class="svc-sub">port 8080</text>
+
+  <path d="M830,470 L830,498" fill="none" stroke="#326CE5" stroke-width="2" marker-end="url(#arrowBlue)"/>
+
+  <!-- Pods -->
+  <rect x="680" y="500" width="300" height="90" rx="14" fill="#E8F0FE" stroke="#326CE5" stroke-width="1.8"/>
+  <text x="830" y="536" text-anchor="middle" class="pod-name">Pods</text>
+  <text x="830" y="562" text-anchor="middle" class="svc-sub">sélectionnés par le Service</text>
+
+  <rect x="140" y="620" width="760" height="64" rx="12" fill="#F0F6FF" stroke="#326CE5" stroke-width="1.5" stroke-dasharray="8 5"/>
+  <text x="520" y="646" text-anchor="middle" class="callout">Chaque rôle gère ses propres ressources (RBAC) : l'infra, la passerelle, les routes.</text>
+  <text x="520" y="668" text-anchor="middle" class="callout">Protocoles : HTTP/HTTPS, TCP, UDP, TLS, gRPC — et des champs typés au lieu d'annotations.</text>
+</svg>
