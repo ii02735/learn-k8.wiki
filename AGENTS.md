@@ -75,9 +75,9 @@ Instructions pour les agents IA qui travaillent sur ce dépôt.
 ## Pages du wiki
 
 `Home`, `Les-containers`, `L-orchestration`, `Architecture-de-k8`, `Composants-de-k8`,
-`Namespaces`, `Pods`, `Sondes-et-cycle-de-vie`, `ReplicaSets`, `Deployments`, `Jobs`, `CronJobs`, `DaemonSets`,
-`StatefulSets`, `ConfigMaps-et-Secrets`, `Services`, `Ingress`, `Gateway-API`,
-`Mise-a-l-echelle`, `Volumes-persistants`, `RBAC`, `Helm`, `Noeud-maitre-vs-noeud-esclave`,
-`kubectl`.
+`Noeud-maitre-vs-noeud-esclave`, `Namespaces`, `Pods`, `Sondes-et-cycle-de-vie`,
+`ReplicaSets`, `Deployments`, `Jobs`, `CronJobs`, `DaemonSets`, `StatefulSets`,
+`ConfigMaps-et-Secrets`, `Volumes-persistants`, `Services`, `Ingress`, `Gateway-API`,
+`Mise-a-l-echelle`, `RBAC`, `Helm`, `kubectl`.
 
 Pistes pour la suite : `NetworkPolicy`, `requests & limits (QoS)`, `Kustomize`.
