@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 660" width="960" height="660" role="img" aria-labelledby="sts-title sts-desc">
+  <title id="sts-title">StatefulSet : identité et stockage stables</title>
+  <desc id="sts-desc">Un StatefulSet web crée des Pods nommés web-0, web-1 et web-2, chacun avec sa propre identité DNS et son propre PersistentVolumeClaim.</desc>
+  <style>
+    text { font-family: Helvetica, Arial, sans-serif; }
+    .title { font-size: 27px; font-weight: bold; fill: #326CE5; }
+    .sts-name { font-size: 20px; font-weight: bold; fill: #1A4FA0; }
+    .mono { font-size: 13px; fill: #666666; font-family: "DejaVu Sans Mono", Consolas, monospace; }
+    .mono-sm { font-size: 10px; fill: #888888; font-family: "DejaVu Sans Mono", Consolas, monospace; }
+    .pod-name { font-size: 16px; font-weight: bold; fill: #1A4FA0; }
+    .pod-sub { font-size: 13px; fill: #666666; }
+    .pvc-name { font-size: 13px; font-weight: bold; fill: #5E35B1; }
+    .pvc-sub { font-size: 12px; fill: #666666; font-family: "DejaVu Sans Mono", Consolas, monospace; }
+    .mid-label { font-size: 13px; font-style: italic; fill: #4A5A78; }
+    .callout { font-size: 13px; fill: #2A4A7A; }
+  </style>
+  <defs>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#326CE5"/>
+    </marker>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7E57C2"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="660" fill="#FFFFFF"/>
+  <text x="480" y="48" text-anchor="middle" class="title">StatefulSet : identité et stockage stables</text>
+
+  <!-- StatefulSet -->
+  <rect x="300" y="80" width="360" height="92" rx="16" fill="#E8F0FE" stroke="#326CE5" stroke-width="2"/>
+  <text x="480" y="116" text-anchor="middle" class="sts-name">StatefulSet web</text>
+  <text x="480" y="140" text-anchor="middle" class="mono">replicas: 3 · serviceName: web</text>
+  <text x="480" y="160" text-anchor="middle" class="mono">podManagementPolicy: OrderedReady</text>
+
+  <path d="M480,172 L200,256" fill="none" stroke="#326CE5" stroke-width="2" marker-end="url(#arrowBlue)"/>
+  <path d="M480,172 L480,256" fill="none" stroke="#326CE5" stroke-width="2" marker-end="url(#arrowBlue)"/>
+  <path d="M480,172 L760,256" fill="none" stroke="#326CE5" stroke-width="2" marker-end="url(#arrowBlue)"/>
+
+  <!-- Pod web-0 -->
+  <rect x="80" y="260" width="240" height="100" rx="14" fill="#E8F0FE" stroke="#326CE5" stroke-width="1.8"/>
+  <text x="200" y="298" text-anchor="middle" class="pod-name">Pod web-0</text>
+  <text x="200" y="322" text-anchor="middle" class="pod-sub">nginx</text>
+  <text x="200" y="346" text-anchor="middle" class="mono-sm">web-0.web.default.svc.cluster.local</text>
+
+  <!-- Pod web-1 -->
+  <rect x="360" y="260" width="240" height="100" rx="14" fill="#E8F0FE" stroke="#326CE5" stroke-width="1.8"/>
+  <text x="480" y="298" text-anchor="middle" class="pod-name">Pod web-1</text>
+  <text x="480" y="322" text-anchor="middle" class="pod-sub">nginx</text>
+  <text x="480" y="346" text-anchor="middle" class="mono-sm">web-1.web.default.svc.cluster.local</text>
+
+  <!-- Pod web-2 -->
+  <rect x="640" y="260" width="240" height="100" rx="14" fill="#E8F0FE" stroke="#326CE5" stroke-width="1.8"/>
+  <text x="760" y="298" text-anchor="middle" class="pod-name">Pod web-2</text>
+  <text x="760" y="322" text-anchor="middle" class="pod-sub">nginx</text>
+  <text x="760" y="346" text-anchor="middle" class="mono-sm">web-2.web.default.svc.cluster.local</text>
+
+  <text x="480" y="414" text-anchor="middle" class="mid-label">volumeClaimTemplates → un PVC dédié par Pod</text>
+
+  <path d="M200,360 L200,436" fill="none" stroke="#7E57C2" stroke-width="2" marker-end="url(#arrowPurple)"/>
+  <path d="M480,360 L480,436" fill="none" stroke="#7E57C2" stroke-width="2" marker-end="url(#arrowPurple)"/>
+  <path d="M760,360 L760,436" fill="none" stroke="#7E57C2" stroke-width="2" marker-end="url(#arrowPurple)"/>
+
+  <!-- PVCs -->
+  <rect x="110" y="440" width="180" height="90" rx="12" fill="#F3F0FA" stroke="#7E57C2" stroke-width="1.8"/>
+  <text x="200" y="480" text-anchor="middle" class="pvc-name">PVC data-web-0</text>
+  <text x="200" y="504" text-anchor="middle" class="pvc-sub">1Gi · ReadWriteOnce</text>
+
+  <rect x="390" y="440" width="180" height="90" rx="12" fill="#F3F0FA" stroke="#7E57C2" stroke-width="1.8"/>
+  <text x="480" y="480" text-anchor="middle" class="pvc-name">PVC data-web-1</text>
+  <text x="480" y="504" text-anchor="middle" class="pvc-sub">1Gi · ReadWriteOnce</text>
+
+  <rect x="670" y="440" width="180" height="90" rx="12" fill="#F3F0FA" stroke="#7E57C2" stroke-width="1.8"/>
+  <text x="760" y="480" text-anchor="middle" class="pvc-name">PVC data-web-2</text>
+  <text x="760" y="504" text-anchor="middle" class="pvc-sub">1Gi · ReadWriteOnce</text>
+
+  <rect x="120" y="560" width="720" height="80" rx="12" fill="#F0F6FF" stroke="#326CE5" stroke-width="1.5" stroke-dasharray="8 5"/>
+  <text x="480" y="586" text-anchor="middle" class="callout">Identité stable : noms ordinaux web-0, web-1… créés et supprimés dans l'ordre.</text>
+  <text x="480" y="608" text-anchor="middle" class="callout">Les PVC (data-web-0…) survivent à la suppression du Pod : les données persistent.</text>
+  <text x="480" y="630" text-anchor="middle" class="callout">DNS stable par Pod via un Service headless (clusterIP: None).</text>
+</svg>

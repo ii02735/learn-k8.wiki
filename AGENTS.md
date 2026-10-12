@@ -76,6 +76,6 @@ Instructions pour les agents IA qui travaillent sur ce dépôt.
 
 `Home`, `Les-containers`, `L-orchestration`, `Architecture-de-k8`, `Composants-de-k8`,
 `Namespaces`, `Pods`, `ReplicaSets`, `Deployments`, `Jobs`, `CronJobs`, `DaemonSets`,
-`Services`, `Mise-a-l-echelle`, `Noeud-maitre-vs-noeud-esclave`, `kubectl`.
+`StatefulSets`, `Services`, `Mise-a-l-echelle`, `Noeud-maitre-vs-noeud-esclave`, `kubectl`.
 
-Pistes pour la suite : `StatefulSet`, `ConfigMaps` & `Secrets`, `Ingress`, `Volumes`.
+Pistes pour la suite : `ConfigMaps` & `Secrets`, `Ingress`, `Volumes`.
