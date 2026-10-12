@@ -19,15 +19,27 @@ Les namespaces permettent de :
 
 ## Ressources namespacées ou non
 
-Toutes les ressources ne vivent pas dans un namespace :
+La plupart des ressources vivent dans un namespace, mais certaines sont **globales au cluster** et n'appartiennent à aucun namespace.
 
-| Namespacées | Non namespacées (au niveau du cluster) |
-| --- | --- |
-| Pod, Deployment, ReplicaSet | Node |
-| Service, Ingress | PersistentVolume |
-| ConfigMap, Secret | StorageClass |
-| ServiceAccount, Role | ClusterRole, ClusterRoleBinding |
-| PersistentVolumeClaim | Namespace lui-même |
+### :open_file_folder: Ressources namespacées
+
+Elles vivent dans un namespace précis. C'est le cas de la quasi-totalité des objets du quotidien :
+
+- **Workloads** : `Pod`, `Deployment`, `ReplicaSet`, `StatefulSet`, `DaemonSet`, `Job`, `CronJob`
+- **Réseau** : `Service`, `Ingress`, `NetworkPolicy`, `Endpoints`
+- **Configuration** : `ConfigMap`, `Secret`
+- **Stockage** : `PersistentVolumeClaim` (PVC)
+- **Accès** : `ServiceAccount`, `Role`, `RoleBinding`
+
+### :globe_with_meridians: Ressources non namespacées
+
+Elles sont **partagées à l'échelle du cluster** et n'appartiennent à aucun namespace :
+
+- **Noeuds** : `Node`
+- **Stockage** : `PersistentVolume` (PV), `StorageClass`
+- **Accès** : `ClusterRole`, `ClusterRoleBinding`
+- **Le namespace lui-même** : `Namespace`
+- **Extensions** : `CustomResourceDefinition`, `APIService`
 
 :warning: Certaines ressources comme les `Node` ou les `PersistentVolume` sont **globales au cluster** et ne peuvent pas être rangées dans un namespace.
 
